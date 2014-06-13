@@ -45,20 +45,20 @@ See [Query Stored Procedure]([Query-Stored-Procedure), [Mailing Label Procedure]
 
     create type CharTable as table of varchar2(50);
       
-    create or replace function ToCharTable(p_string in varchar2) return CharTable as                                                               
-      l_string  long default p_string || ',';                                                                               
-      l_data    CharTable := CharTable();                                                                 
+    create or replace function ToCharTable(p_string in varchar2) return CharTable as
+      l_string  long default p_string || ',';
+      l_data    CharTable := CharTable();
       n         number;
       
-      begin                                                                                                                           
-        loop                                                                                                                          
+      begin
+        loop
           exit when l_string is null;
         
-          n := instr(l_string, ',');                                                                                              
-          l_data.extend;                                                                                                             
-          l_data(l_data.count) := ltrim(rtrim(substr(l_string, 1, n - 1)));                                                                        
-          l_string := substr(l_string, n + 1);                                                                                       
+          n := instr(l_string, ',');
+          l_data.extend;
+          l_data(l_data.count) := ltrim(rtrim(substr(l_string, 1, n - 1)));
+          l_string := substr(l_string, n + 1);
         end loop;<nowiki>
         
-        return l_data;                                                                                                                  
-      end ToCharTable;    
+        return l_data;
+      end ToCharTable;
