@@ -15,10 +15,10 @@ Current GPV Users
 ## Web Application Creation
 
 ***
-# Configuration
+###Configuration
 * [Database Schema](Database-Schema)
-* Web.config Settings
-* Stored Procedures
+* [Web.config Settings](WebConfig-Settings)
+* [Stored Procedures](Stored-Procedures)
 
 ***
 # AppGeo Value Added Services
