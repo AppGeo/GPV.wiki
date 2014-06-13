@@ -16,10 +16,9 @@ Current GPV Users
 
 ***
 # Configuration
-## web.config File
-### Parameters
-### Connection Strings
-## Configuration Database Schema
+* [Database Schema](../DatabaseSchema)
+* Web.config Settings
+* Stored Procedures
 
 ***
 # AppGeo Value Added Services
