@@ -88,7 +88,7 @@ All legend symbol swatches for all of the layers in a map service dataframe are 
 
 
 ###Customization
-* **CustomStyleSheet** - A URL pointing to a custom stylesheet containing styles for the header and footer on the viewer page.  Can be left blank if no custom styling is required. See [Customize.css](Customize.css).
+* **CustomStyleSheet** - A URL pointing to a custom stylesheet containing styles for the header and footer on the viewer page.  Can be left blank if no custom styling is required. See [Stylesheet Customization](Stylesheet-Customization).
 
 
 ###Timeouts
