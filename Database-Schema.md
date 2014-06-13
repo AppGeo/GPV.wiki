@@ -49,4 +49,4 @@ These tables contain data which the GPV uses or edits.  They should not normally
 ###Schema Diagram
 All of the tables in the GPV are interrelated as shown in this diagram.
 
-<a href="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV31Schema.png" target="_blank"><img src="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV31Schema.png"></a>
+<a href="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV31Schema.png" title="Click to open in a new tab" target="_blank"><img src="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV31Schema.png"></a>
