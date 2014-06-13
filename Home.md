@@ -17,7 +17,7 @@ Current GPV Users
 ***
 ###Configuration
 * [Database Schema](Database-Schema)
-* [Web.config Settings](WebConfig-Settings)
+* [Web.config Settings](Web.config-Settings)
 * [Stored Procedures](Stored-Procedures)
 
 ***
