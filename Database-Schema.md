@@ -37,14 +37,14 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 These tables contain data which the GPV uses or edits.  They should not normally need to be edited by the GPV administrator.
 
 **Markup**
-* [GPVMarkup]() - stores map markups created by users.
-* [GPVMarkupGroup]() - stores markup groups created by users.
-* [GPVMarkupSequence]() - stores the next ID for individual markups and groups.
+* [GPVMarkup](GPVMarkup) - stores map markups created by users.
+* [GPVMarkupGroup](GPVMarkupGroup) - stores markup groups created by users.
+* [GPVMarkupSequence](GPVMarkupSequence) - stores the next ID for individual markups and groups.
 
 **Miscellaneous**
-* [GPVMailingLabel]() - contains mailing label layouts.
-* [GPVSavedState]() - stores GPV application state for the email function.
-* [GPVUsageTracking]() - logs each initiation of a GPV application.
+* [GPVMailingLabel](GPVMailingLabel) - contains mailing label layouts.
+* [GPVSavedState](GPVSavedState) - stores GPV application state for the email function.
+* [GPVUsageTracking](GPVUsageTracking) - logs each initiation of a GPV application.
 
 ###Schema Diagram
-All of the tables in the GPV are interrelated as shown in this diagram.
+All of the tables in the GPV are interrelated as shown in this diagram. **TO DO: bring in diagram from old wiki**
