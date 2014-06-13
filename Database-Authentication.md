@@ -9,7 +9,7 @@ Bring up the property page for the virtual directory containing your GPV instanc
  * check Require Secure Channel (SSL) - the GPV will have to be accessed using the HTTPS protocol
 
 ###Web.config Settings
-* Set ''FormsAuthenticationMode'' in &lt;appSettings&gt; to "database".
+* Set _FormsAuthenticationMode_ in &lt;appSettings&gt; to "database".
 * Uncomment all sections in &lt;system.web&gt; labeled _Database Authentication_.  These include:
  * &lt;authentication mode="Forms"&gt; with no user credentials
  * &lt;authorization&gt; denying access to anonymous users
