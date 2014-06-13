@@ -47,4 +47,6 @@ These tables contain data which the GPV uses or edits.  They should not normally
 * [GPVUsageTracking](GPVUsageTracking) - logs each initiation of a GPV application.
 
 ###Schema Diagram
-All of the tables in the GPV are interrelated as shown in this diagram. **TO DO: bring in diagram from old wiki**
+All of the tables in the GPV are interrelated as shown in this diagram.
+
+<a href="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV31Schema.png" target="_blank"><img src="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV31Schema.png"></a>
