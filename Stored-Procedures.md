@@ -37,7 +37,7 @@ The code of the GPV never directly accesses database tables and views.  Instead,
     <td>single result set with multiple rows</td>
   </tr>
   <tr>
-    <td><a href="Target-Params-Stored-Procedure">Target Parameters</a></td>
+    <td><a href="Target-Parameters-Stored-Procedure">Target Parameters</a></td>
     <td>any</td>
     <td>single result set with one column of <a href="Map-and-Data-IDs">map IDs</a></td>
   </tr>
