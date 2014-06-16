@@ -12,5 +12,5 @@ The GPV Layer Function table specifies various database functions supported by t
     * [Target Parameters Stored Procedure](Target-Params-Stored-Procedure)
 * **Active** - Specifies whether this function is available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
 
-== Previous Versions ==
+##Previous Versions
 * [GPVLayerFunction 2.3](GPV-Layer-Function-2_3)
