@@ -8,9 +8,10 @@ replicating this requires a Google Map API Key, which is free.
 Some ArcGIS Desktop tools for interfacing with the GPV
 
 ####Identify from ArcMap using the GPV Identify Window (AKA Super Identify Tool)
-(((This tool was developed using VBA.  To use in ArcMap, paste this code into the ThisDocument area for an MXD or the Normal.mxt in the ArcMap VBA Editor.  Then, create a UIToolControl named SuperID, or the name of your choice (rename SuperID in the code below to match the button name).  
+This tool was developed using VBA.  To use in ArcMap, paste this code into the ThisDocument area for an MXD or the Normal.mxt in the ArcMap VBA Editor.  Then, create a UIToolControl named SuperID, or the name of your choice (rename SuperID in the code below to match the button name).  
  
-{{{{Public Sub SuperID_MouseDown(ByVal button As Long, ByVal shift As Long, ByVal x As Long, ByVal y As Long)
+```vb
+Public Sub SuperID_MouseDown(ByVal button As Long, ByVal shift As Long, ByVal x As Long, ByVal y As Long)
 
 Dim pMxApp As IMxApplication
 Dim pDoc As IMxDocument
@@ -51,9 +52,8 @@ End Function
 Public Function SuperID_CursorID() As Variant
     'Sets the cursor display.  
     SuperID_CursorID = 3
-End Function}}}}
-
-)))
+End Function
+```
 
 
 
