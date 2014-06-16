@@ -17,7 +17,7 @@ The General Purpose Viewer is an ASP.NET web application that integrates web map
 ###Integration
 * Integrating the GPV
 * [URL Syntax](URL-Syntax)
-* Customizing the GPV Interface
+* [Customizing the GPV Interface](Customizing-the-GPV-Interface)
 
 ###AppGeo Value Added Services
 * Planning and Environment Review
