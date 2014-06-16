@@ -1,5 +1,5 @@
 ### Configuration Tables
-Edit these configuration tables to modify the GPV viewer behavior.  These tables can be edited directly using a database utility such as SQL Server Management Studio or you can use the [GPV Configurator](), a Microsoft Access forms-based application.
+Edit these configuration tables to modify the GPV viewer behavior.  These tables can be edited directly using a database utility such as SQL Server Management Studio or you can use the [GPV Configurator](GPV-Configurator), a Microsoft Access forms-based application.
 
 **Core**
 * [GPVApplication](GPVApplication) - lists all of the applications provided by this instance of the GPV.
