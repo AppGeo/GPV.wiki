@@ -10,7 +10,7 @@ Some ArcGIS Desktop tools for interfacing with the GPV
 ####Identify from ArcMap using the GPV Identify Window (AKA Super Identify Tool)
 This tool was developed using VBA.  To use in ArcMap, paste this code into the ThisDocument area for an MXD or the Normal.mxt in the ArcMap VBA Editor.  Then, create a UIToolControl named SuperID, or the name of your choice (rename SuperID in the code below to match the button name).  
  
-```vb
+```vba
 Public Sub SuperID_MouseDown(ByVal button As Long, ByVal shift As Long, ByVal x As Long, ByVal y As Long)
 
 Dim pMxApp As IMxApplication
@@ -59,9 +59,9 @@ End Function
 
 
 ####Open GPV from ArcMap at the current map extent
-(((This tool was developed using VBA.  To use in ArcMap, paste this code into the ThisDocument area for an MXD or the Normal.mxt in the ArcMap VBA Editor.  Then, create a UIButtonControl named AmherstGisViewer, or the name of your choice (rename AmherstGisViewer in the code below to match the button name). 
+This tool was developed using VBA.  To use in ArcMap, paste this code into the ThisDocument area for an MXD or the Normal.mxt in the ArcMap VBA Editor.  Then, create a UIButtonControl named AmherstGisViewer, or the name of your choice (rename AmherstGisViewer in the code below to match the button name). 
 
-{{{{
+```vb
 Public Sub AmherstGisViewer_Click()
 
 'ArcGIS map parameters
@@ -104,15 +104,14 @@ Public Function AmherstGisViewer_ToolTip() As String
   'Information displayed when mouse over the button
   AmherstGisViewer_ToolTip = "Open the Amherst GIS Viewer at the Current Extent"
 End Function
-}}}}
+```
 
-)))
 
 
 ####Open the Pictometry Viewer from ArcMap at the current map extent using Latitude and Longitude
-(((This tool was developed using VBA.  The purpose of posting this here is to demonstrate how to use latitude and Longitude to open the GPV.  This example actually opens the Amherst Pictometry Viewer, which is similar to the GPV.  This code can be adapted to open the GPV instead.  To use in ArcMap, paste this code into the ThisDocument area for an MXD or the Normal.mxt in the ArcMap VBA Editor.  Then, create a UIToolControl named AmherstLatLon, or the name of your choice (rename AmherstLatLon in the code below to match the button name). 
+This tool was developed using VBA.  The purpose of posting this here is to demonstrate how to use latitude and Longitude to open the GPV.  This example actually opens the Amherst Pictometry Viewer, which is similar to the GPV.  This code can be adapted to open the GPV instead.  To use in ArcMap, paste this code into the ThisDocument area for an MXD or the Normal.mxt in the ArcMap VBA Editor.  Then, create a UIToolControl named AmherstLatLon, or the name of your choice (rename AmherstLatLon in the code below to match the button name). 
 
-{{{{
+```vb
 Private Sub AmherstLatLon_MouseDown(ByVal button As Long, ByVal shift As Long, ByVal x As Long, ByVal y As Long)
 
   Dim pMxDoc As IMxDocument
@@ -169,6 +168,4 @@ Public Function AmherstLatLon_CursorID() As Variant
     'Sets the cursor display.  
     AmherstPictometry_CursorID = 3
 End Function
-}}}}
-
-)))
+```
