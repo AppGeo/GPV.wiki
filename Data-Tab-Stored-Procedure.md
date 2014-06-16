@@ -48,6 +48,8 @@ Here are some simplified sample "opt-out" datatabs adapted from our Public GPV; 
 ----
 **Property Tab** - _Property Card and Assessment fields use CASE statements to conditionally return results._
 
+![](http://wiki.appgeo.com/GPVWiki/GetFile.aspx?File=OptOutProperty.PNG)
+
 **TO DO: insert OptOutProperty.png from old wiki**
 
 ```sql
