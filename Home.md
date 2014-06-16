@@ -24,5 +24,5 @@ The General Purpose Viewer is an ASP.NET web application that integrates web map
 * Administrator Training
 * Yearly Support Subscription
 
-####Unsorted:
+####unsorted pages:
 * [GPV Configurator](GPV-Configurator)
