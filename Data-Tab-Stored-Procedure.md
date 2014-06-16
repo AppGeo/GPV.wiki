@@ -14,31 +14,31 @@ This procedure returns the address and city for the specified parcel ID.
 
 **SQL Server**
 ```sql
-    create procedure GPVDataTab_ParcelBasic
-      @id nvarchar(26)
-    as 
-    select prop_street as Address, 
-      prop_city as City
-      from parcel_base
-      where parcel_id = @id
-    go
+create procedure GPVDataTab_ParcelBasic
+  @id nvarchar(26)
+as 
+select prop_street as Address, 
+  prop_city as City
+  from parcel_base
+  where parcel_id = @id
+go
 ```
 **Oracle**
 ```sql
-    create or replace package GPVPackage as
-      type t_cursor is ref cursor;
-      procedure GPVDataTab_ParcelBasic(id in nvarchar2, io_cursor out t_cursor);
-    end GPVPackage;
-    
-    create or replace package body GPVPackage as
-      procedure GPVDataTab_ParcelBasic(id in nvarchar2, io_cursor out t_cursor) is
-        begin
-        open io_cursor for select prop_street as "Address", 
-          prop_city as "City"
-          from parcel_base
-          where parcel_id = id;
-        end GPVDataTab_ParcelBasic;
-    end GPVPackage
+create or replace package GPVPackage as
+  type t_cursor is ref cursor;
+  procedure GPVDataTab_ParcelBasic(id in nvarchar2, io_cursor out t_cursor);
+end GPVPackage;
+
+create or replace package body GPVPackage as
+  procedure GPVDataTab_ParcelBasic(id in nvarchar2, io_cursor out t_cursor) is
+    begin
+    open io_cursor for select prop_street as "Address", 
+      prop_city as "City"
+      from parcel_base
+      where parcel_id = id;
+    end GPVDataTab_ParcelBasic;
+end GPVPackage
 ```
 ###User Examples
 _From Mike Olkin, Amherst MA_
