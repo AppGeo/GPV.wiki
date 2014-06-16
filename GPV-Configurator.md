@@ -46,7 +46,3 @@ The first version of the GPV Configurator was released to the GPV User Group in 
 * Make configuration edits as appropriate.
 * Note that editing these linked tables does not provide the pull-down look-up values or other validation help that is provided in forms or datasheet views.
 * Be sure to click on the pencil icon to save an edit to the database. Hitting the ESC key will cancel any unsaved changes.
-
-##Recent Configurator Versions
-* [GPV Configurator 3/11/2014]({UP}/GPV_Configurator_20140311.zip)
-* [GPV Configurator 3/6/2013](http://wiki.appgeo.com/GPVWiki/GetFile.aspx?Page=GPV%20Configurator&File=GPV_Configurator_20130306.zip)
