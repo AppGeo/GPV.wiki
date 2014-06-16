@@ -13,7 +13,7 @@ One or more SQL result sets, each containing one or more rows and columns.  Each
 This procedure returns the address and city for the specified parcel ID.
 
 **SQL Server**
-
+```sql
     create procedure GPVDataTab_ParcelBasic
       @id nvarchar(26)
     as 
@@ -22,9 +22,9 @@ This procedure returns the address and city for the specified parcel ID.
       from parcel_base
       where parcel_id = @id
     go
-
+```
 **Oracle**
-
+```sql
     create or replace package GPVPackage as
       type t_cursor is ref cursor;
       procedure GPVDataTab_ParcelBasic(id in nvarchar2, io_cursor out t_cursor);
@@ -39,7 +39,7 @@ This procedure returns the address and city for the specified parcel ID.
           where parcel_id = id;
         end GPVDataTab_ParcelBasic;
     end GPVPackage
-
+```
 ###User Examples
 _From Mike Olkin, Amherst MA_
 
