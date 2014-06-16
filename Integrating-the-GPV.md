@@ -1,10 +1,10 @@
-===Web Integration===
+###Web Integration
 Here's a sample clickable google map that links to the GPV:
 [http://gis.amherstma.gov/beta/googleclickablemap.htm](http://gis.amherstma.gov/beta/googleclickablemap.htm)
 replicating this requires a Google Map API Key, which is free.
 
 
-===ArcGIS Desktop Integration===
+###ArcGIS Desktop Integration
 Some ArcGIS Desktop tools for interfacing with the GPV
 
 ====Identify from ArcMap using the GPV Identify Window (AKA Super Identify Tool)====
