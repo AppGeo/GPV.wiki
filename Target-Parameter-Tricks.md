@@ -1,60 +1,54 @@
-Target parameters are an alternative to specifying ''targetids'' in the URL.  Using ''targetparams'' you can pass a set of input parameters which specify target features to this stored procedure.  The procedure then returns the requested target IDs back to the GPV.  This is especially useful when the list of target IDs would otherwise make the URL excessively long.
+Target Parameters provide an extremely flexible way of integrating search pages & other web pages/apps with the GPV.  The purpose of this page is to document some useful Target Parameter tricks.
 
-This procedure is configured in the '''StoredProc''' column of [[GPVLayerFunction]] when '''Function''' is set to "targetparams".
+**Creating a Multi-Parameter Target Parameter (SQL Server)**
 
-== Input ==
-Any number of input parameters can be provided.  However, the last parameter must accept the current user's role even if it will not be used in processing.  Thus the number of parameter values passed in the URL must be one less than the number provided by this stored procedure.  Parameter values in the URL must be in the same order as the stored procedure input parameters -- the parameter names are ignored.
+Through some creative querying, it is possible to set up a Target Parameter that uses multiple parameters, querying from several fields at once.  An example of this would be a Property Search function that maps all results of a search rather than just one at a time, passing any mix of parameters for Address Number, Street Name, Parcel ID, etc.  This has been implemented on the [http://gis.amherstma.gov/apps/assessor|Amherst GIS Property Search page], which has a "Map all results" button that displays when there is a result set.  This button generates a GPV URL with a pipe delimited target parameter that the associated TargetParams stored procedure parses out into values that are selected through subqueries.  For example, a search for the following parameters:
 
-== Processing ==
-The procedure should construct an SQL SELECT statement around the input parameters.  The parameters can be used to direct program logic (using IF or CASE statements) or as criteria in the WHERE clause.
+Parcel Map IDs that start with "2"{BR}
+Address Numbers that start with "1"{BR}
+Street Names that start with "M"
 
-== Output  ==
-A single SQL result set containing one column of target [[MapAndDataIDs|map IDs]].  If multiple columns are returned, target IDs are pulled from the first column.  Column names are ignored.
+would look something like this:
 
-== Basic Example ==
-This procedure returns an address for the specified building ID as a map tip.
+http://gis.amherstma.gov/public/viewer.aspx?Application=ParcelApp&targetparams=propsearch,2|1|M
 
-'''SQL Server'''
+The target parameter named "propsearch" in this case takes the "2|1|M" string & passes it to a custom SQL Server function named "Split" that recognizes the pipes as delimiters & makes a table in memory that stores each piece of text between the delimiter as a record in a field named "myval".  Each record is given sequential unique ID that allows it to be queried out from the table.  The resulting table in memory with the data from above would look like this:{BR}
 
-  {{{{<nowiki>create procedure GPVTargetParams_Parcels
-  @parentType nvarchar(20),
-  @parentId nvarchar(20),
-  @userRole nvarchar(20)
-  as
-  if @parentType = 'project'
-  begin
-    select ParcelID from Parcels where ProjectID = @parentId
-  end
-  else
-  begin
-    select ParcelID from Parcels where ParentTractID = @parentId
-  end
-  go</nowiki>}}}}
+{| cellspacing="0" cellpadding="2" border="1"
+|- style="background-color: Gray; color: White; font-weight: bold;"
+| ID || myval
+|- 
+| 1 || 2
+|- 
+| 2 || 1
+|- 
+| 3 || M
+|}
+
+The [[SqlServerSplitFunction|SQL Server custom Split function]] needs to be set up first & the user that the GPV uses needs Select privileges to it.
+
+The target parameter looks like this:
+
+```
+...
+else if @paramType = 'propsearch'
+begin
+  select distinct MapParID
+  from sde.gisadmin.TOA_CAMA_TABLE
+  where MapParID like 
+  (SELECT myval FROM dbo.split(replace(@paramId,' ','%20'), '|') where ID = 1) + '%' 
+  and 
+  Number_char like
+  (SELECT myval FROM dbo.Split(replace(@paramId,' ','%20'), '|') where ID = 2) + '%'   
+  and 
+  replace(Street,' ','%20') like 
+  (SELECT myval FROM dbo.Split(replace(@paramId,' ','%20'), '|') where ID = 3) + '%' 
+end
+```
+
+The heavy lifting is being done in the WHERE statement with these fields being combined using AND: MapParID = the Parcel ID; Number_Char = the Address Number & Street = the Street Name.
+Each one uses a LIKE clause & invokes a subquery that uses the Split function to select the appropriate record based upon the ID field in the table that the Split routine creates in memory.  Spaces are replaced with a "%20" to ensure that the values can be used in a URL & the '%' is added to end of each LIKE clause to make it a partial string match.
+
+Questions? Feel free to contact [Mike Olkin](mailto:olkinm@amherstma.gov)
 
 
-'''Oracle'''
-
-  {{{{<nowiki>create or replace package GPVPackage as
-    type t_cursor is ref cursor;
-    procedure GPVTargetParams_Parcels(parentType in varchar2, parentId in varchar2, io_cursor out t_cursor);
-  end GPVPackage;
-
-  create or replace package body GPVPackage as
-    procedure GPVTargetParams_Parcels(parentType in varchar2, parentId in varchar2, userRole in varchar2, io_cursor out t_cursor) is
-      begin
-        if parentType = 'project'
-        begin
-          open io_cursor for select ParcelID from Parcels where ProjectID = parentId
-        end
-        else
-        begin
-          open io_cursor for select ParcelID from Parcels where ParentTractID = @parentId
-        end
-      end GPVTargetParams_Parcels;
-  end GPVPackage;</nowiki>}}}}
-
-== More Examples ==
-[TargetParamTricks|Target Parameters Tricks Page]{BR}
-'''SQL Server'''
-
-[[AmherstParcelTargetParams|Amherst Parcel TargetParams]]
