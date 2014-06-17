@@ -4,32 +4,40 @@ Target Parameters provide an extremely flexible way of integrating search pages 
 
 Through some creative querying, it is possible to set up a Target Parameter that uses multiple parameters, querying from several fields at once.  An example of this would be a Property Search function that maps all results of a search rather than just one at a time, passing any mix of parameters for Address Number, Street Name, Parcel ID, etc.  This has been implemented on the [Amherst GIS Property Search page](http://gis.amherstma.gov/apps/assessor), which has a "Map all results" button that displays when there is a result set.  This button generates a GPV URL with a pipe delimited target parameter that the associated TargetParams stored procedure parses out into values that are selected through subqueries.  For example, a search for the following parameters:
 
-Parcel Map IDs that start with "2"{BR}
-Address Numbers that start with "1"{BR}
-Street Names that start with "M"
+* Parcel Map IDs that start with "2"
+* Address Numbers that start with "1"
+* Street Names that start with "M"
 
 would look something like this:
-
+```
 http://gis.amherstma.gov/public/viewer.aspx?Application=ParcelApp&targetparams=propsearch,2|1|M
+```
+The target parameter named "propsearch" in this case takes the "2|1|M" string & passes it to a custom SQL Server function named "Split" that recognizes the pipes as delimiters & makes a table in memory that stores each piece of text between the delimiter as a record in a field named "myval".  Each record is given sequential unique ID that allows it to be queried out from the table.  The resulting table in memory with the data from above would look like this:
 
-The target parameter named "propsearch" in this case takes the "2|1|M" string & passes it to a custom SQL Server function named "Split" that recognizes the pipes as delimiters & makes a table in memory that stores each piece of text between the delimiter as a record in a field named "myval".  Each record is given sequential unique ID that allows it to be queried out from the table.  The resulting table in memory with the data from above would look like this:{BR}
+<table>
+  <tr>
+    <th>ID</th>
+    <th>myval</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>M</td>
+  </tr>
+</table>
 
-{| cellspacing="0" cellpadding="2" border="1"
-|- style="background-color: Gray; color: White; font-weight: bold;"
-| ID || myval
-|- 
-| 1 || 2
-|- 
-| 2 || 1
-|- 
-| 3 || M
-|}
-
-The [[SqlServerSplitFunction|SQL Server custom Split function]] needs to be set up first & the user that the GPV uses needs Select privileges to it.
+The [[SQL Server custom Split function]] needs to be set up first & the user that the GPV uses needs Select privileges to it.
 
 The target parameter looks like this:
 
-```
+```sql
 ...
 else if @paramType = 'propsearch'
 begin
