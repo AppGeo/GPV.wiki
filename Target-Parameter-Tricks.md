@@ -2,7 +2,7 @@ Target Parameters provide an extremely flexible way of integrating search pages 
 
 **Creating a Multi-Parameter Target Parameter (SQL Server)**
 
-Through some creative querying, it is possible to set up a Target Parameter that uses multiple parameters, querying from several fields at once.  An example of this would be a Property Search function that maps all results of a search rather than just one at a time, passing any mix of parameters for Address Number, Street Name, Parcel ID, etc.  This has been implemented on the [http://gis.amherstma.gov/apps/assessor|Amherst GIS Property Search page], which has a "Map all results" button that displays when there is a result set.  This button generates a GPV URL with a pipe delimited target parameter that the associated TargetParams stored procedure parses out into values that are selected through subqueries.  For example, a search for the following parameters:
+Through some creative querying, it is possible to set up a Target Parameter that uses multiple parameters, querying from several fields at once.  An example of this would be a Property Search function that maps all results of a search rather than just one at a time, passing any mix of parameters for Address Number, Street Name, Parcel ID, etc.  This has been implemented on the [Amherst GIS Property Search page](http://gis.amherstma.gov/apps/assessor), which has a "Map all results" button that displays when there is a result set.  This button generates a GPV URL with a pipe delimited target parameter that the associated TargetParams stored procedure parses out into values that are selected through subqueries.  For example, a search for the following parameters:
 
 Parcel Map IDs that start with "2"{BR}
 Address Numbers that start with "1"{BR}
