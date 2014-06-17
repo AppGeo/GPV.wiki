@@ -39,7 +39,7 @@ The link URL can point to external resources using the ''http'', ''https'', ''ft
 application:targetlayer=Parcels&targetids=30-49-1,30-49-2
 ```
 
-The ''application'' protocol supports the following [[URLSyntax|URL parameters]] only:
+The ''application'' protocol supports the following [URL parameters](URL-Syntax) only:
 
 * layerson
 * layersoff
@@ -96,7 +96,7 @@ create or replace package GPVPackage as
 
 ###How to make TIFF images work with GPV
 
-by [Xia Jin](mailto::xjin@mansfieldma.com, GIS Manager, Town of Mansfield
+by [Xia Jin](mailto:xjin@mansfieldma.com), GIS Manager, Town of Mansfield
 
 Internet Explorer or Firefox cannot render TIFF images without a proper plug-in.
 Since we have thousands of scanned documents in TIFF format, and many more documents are going to be scanned, I found that it is time-consuming to convert all TIFF images to other formats such as JPEG, PNG, and GIF beforehand.
