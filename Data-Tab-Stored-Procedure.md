@@ -48,9 +48,7 @@ Here are some simplified sample "opt-out" datatabs adapted from our Public GPV; 
 ----
 **Property Tab** - _Property Card and Assessment fields use CASE statements to conditionally return results._
 
-![](http://wiki.appgeo.com/GPVWiki/GetFile.aspx?File=OptOutProperty.PNG)
-
-**TO DO: insert OptOutProperty.png from old wiki**
+![](https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/OptOutProperty.PNG)
 
 ```sql
 CREATE PROCEDURE GPV.GPVDataTab_PubParcelBasic
@@ -71,6 +69,8 @@ CREATE PROCEDURE GPV.GPVDataTab_PubParcelBasic
 
 ----
 **Sales Tab** - _1st Select Statement displays results if REM_INET_SUPPRESS <> 1; 2nd Select Statement displays results if REM_INET_SUPPRESS = 1._
+
+![](https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/OptOutSales.PNG)
 
 **TO DO: insert OptOutSales.png from old wiki**
 
