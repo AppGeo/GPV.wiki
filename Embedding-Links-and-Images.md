@@ -33,7 +33,7 @@ Use this when the image is large and must be scaled down to fit into the display
 Optionally you can include the name of the browser window to open in braces after the link URL.  This name can be one of the built-in names used by the JavaScript window.open command ("_blank" for a new window, "_self" for the current window) or your own custom window name.
 
 
-The link URL can point to external resources using the ''http'', ''https'', ''ftp'' or ''mailto'' protocols.  In [data tabs](Data Tab Stored Procedure) it also supports a special ''application'' protocol  for internally resetting the GPV based on [URL parameters](URLSyntax).  For instance, the following link URL changes the target layer and selects features in that new layer:
+The link URL can point to external resources using the ''http'', ''https'', ''ftp'' or ''mailto'' protocols.  In [data tabs](Data Tab Stored Procedure) it also supports a special ''application'' protocol  for internally resetting the GPV based on [URL parameters](URL-Syntax).  For instance, the following link URL changes the target layer and selects features in that new layer:
 
 ```
 application:targetlayer=Parcels&targetids=30-49-1,30-49-2
