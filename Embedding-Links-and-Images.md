@@ -36,8 +36,7 @@ Optionally you can include the name of the browser window to open in braces afte
 The link URL can point to external resources using the ''http'', ''https'', ''ftp'' or ''mailto'' protocols.  In [data tabs](DataTabStoredProcedure) it also supports a special ''application'' protocol  for internally resetting the GPV based on [URL parameters](URLSyntax).  For instance, the following link URL changes the target layer and selects features in that new layer:
 
 ```
-<nowiki>application:targetlayer=Parcels&targetids=30-49-1,30-49-2
-</nowiki>
+application:targetlayer=Parcels&targetids=30-49-1,30-49-2
 ```
 
 The ''application'' protocol supports the following [[URLSyntax|URL parameters]] only:
@@ -56,13 +55,13 @@ The ''application'' protocol supports the following [[URLSyntax|URL parameters]]
 * datatab
 
 
-== Example ==
+**Example**
 This [[DataTabStoredProcedure|datatab]] stored procedure returns a text link to a deed document and a scaled image link to a house photo.
 
 **SQL Server**
 
 ```
-<nowiki>create procedure GPVDataTab_ParcelBasic
+create procedure GPVDataTab_ParcelBasic
   @id nvarchar(26)
   as 
   select prop_street as Address, 
@@ -71,13 +70,13 @@ This [[DataTabStoredProcedure|datatab]] stored procedure returns a text link to 
     '[http://host/HouseImages/' + parcel_id + '.jpg http://host/HouseImages/' + parcel_id + '.jpg 150]' as Photo
     from parcel_base
     where parcel_id = @id
-  go</nowiki>
+  go
 ```
 
 **Oracle**
 
 ```
-<nowiki>create or replace package GPVPackage as
+create or replace package GPVPackage as
     type t_cursor is ref cursor;
     procedure GPVDataTab_ParcelBasic(id in nvarchar2, io_cursor out t_cursor);
   end GPVPackage;
@@ -92,30 +91,25 @@ This [[DataTabStoredProcedure|datatab]] stored procedure returns a text link to 
         from parcel_base
         where parcel_id = id;
       end GPVDataTab_ParcelBasic;
-  end GPVPackage;</nowiki>
+  end GPVPackage;
 ```
 
-**How to make TIFF images work with GPV**
-by [Xia Jin](mailto::xjin@mansfieldma.com, GIS Manager, Town of Mansfield
+###How to make TIFF images work with GPV
 
-'''''Issue'''''
+by [Xia Jin](mailto::xjin@mansfieldma.com, GIS Manager, Town of Mansfield
 
 Internet Explorer or Firefox cannot render TIFF images without a proper plug-in.
 Since we have thousands of scanned documents in TIFF format, and many more documents are going to be scanned, I found that it is time-consuming to convert all TIFF images to other formats such as JPEG, PNG, and GIF beforehand.
 
-'''''Resolution'''''
-
 There are two resolutions.
 
-'''1. Convert TIFF to JPEG on the fly'''
+**1. Convert TIFF to JPEG on the fly**
 
-----
+*Note: you can easily convert TIFF to other formats such as PNG and GIF by simply changing the code in step 2.*
 
-''Note: you can easily convert TIFF to other formats such as PNG and GIF by simply changing the code in step 2.''
+**Step 1.** create a file named Tiff2Jpeg.aspx
 
-'''Step 1.''' create a file named Tiff2Jpeg.aspx
-
-'''Step 2.''' copy the following code into the file.
+**Step 2.** copy the following code into the file.
 
 ```
 <%@ Page Language="VB" %>
@@ -134,9 +128,9 @@ There are two resolutions.
 </script>
 ```
 
-'''Step 3.''' save this file in GPV folder (\hosted\GPV).
+**Step 3.** save this file in GPV folder (\hosted\GPV).
 
-'''Step 4.''' to use this file as a translator, make some change the text link for embedded images from something like 
+**Step 4.** to use this file as a translator, make some change the text link for embedded images from something like 
 
     "YourTiffImageFileName.tif" 
 
@@ -145,31 +139,29 @@ to
     "Tiff2Jpeg.aspx?tiff=YourTiffImageFileName.tif"
 
 
-''Note: pay extra attention to make sure the file path is correct.''
+*Note: pay extra attention to make sure the file path is correct.*
 
-'''Example'''
+**Example**
 
 The path to the GPV folder is \hosted\GPV and the path to the folder with TIFF images is \hosted\IMAGES\Sewer\SewerTieCards
 
 This will work for a JPEG.
 
 ```
-<nowiki>'[http://mysite.com/IMAGES/Sewer/SewerTieCards/'+ GIS_ID +'.jpg View]' as [Sewer Tie]</nowiki>
+'[http://mysite.com/IMAGES/Sewer/SewerTieCards/'+ GIS_ID +'.jpg View]' as [Sewer Tie]
 ```
 
 This will convert a TIFF to JPEF on the fly.
 
 ```
-<nowiki>'[http://mysite.com/GPV/Tiff2Jpeg.aspx?tiff=/IMAGES/Sewer/SewerTieCards/'+ GIS_ID +'.tif View]' as [Sewer Tie]</nowiki>
+'[http://mysite.com/GPV/Tiff2Jpeg.aspx?tiff=/IMAGES/Sewer/SewerTieCards/'+ GIS_ID +'.tif View]' as [Sewer Tie]
 ```
  
-'''2. Force TIFF images to be downloaded instead of being opened in a new window''' 
- 
-----
+**2. Force TIFF images to be downloaded instead of being opened in a new window**
 
-'''Step 1.''' create a file named TiffDownload.aspx
+**Step 1.** create a file named TiffDownload.aspx
 
-'''Step 2.''' copy the following code into the file.
+**Step 2.** copy the following code into the file.
 
 ```
 <%@ Page Language="VB" %>
@@ -187,12 +179,12 @@ This will convert a TIFF to JPEF on the fly.
         Response.WriteFile(tiffPathName)
         Response.End()
     End Sub
-</script></nowiki>
+</script>
 ```
 
-'''Step 3.''' save this file in the GPV folder (\hosted\GPV).
+**Step 3.** save this file in the GPV folder (\hosted\GPV).
 
-'''Step 4.''' To use this file to enforce download, make some change to the text link for embedded images from something like 
+**Step 4.** To use this file to enforce download, make some change to the text link for embedded images from something like 
 
     "YourTiffImageFileName.tif" 
 
@@ -200,9 +192,9 @@ to
 
     "TiffDownload.aspx?tiff=YourTiffImageFileName.tif"
 
-''Note: pay extra attention to make sure the file path is correct.''
+*Note: pay extra attention to make sure the file path is correct.*
 
-'''Example'''
+**Example**
 
 The path to the GPV folder is \hosted\GPV and the path to the folder with tiff images is \hosted\IMAGES\Sewer\SewerTieCards
 
@@ -212,11 +204,8 @@ This will work for a JPEG.
 '[http://mysite.com/IMAGES/Sewer/SewerTieCards/'+ GIS_ID +'.jpg View]' as [Sewer Tie]
 ```
 
-
 This will force a TIFF to be downloaded.
 
 ```
 '[http://mysite.com/GPV/TiffDownload.aspx?tiff=/IMAGES/Sewer/SewerTieCards/'+ GIS_ID +'.tif Download]' as [Sewer Tie]
 ```
-
-This is the DataTab Window.
