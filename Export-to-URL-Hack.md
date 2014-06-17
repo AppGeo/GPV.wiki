@@ -2,36 +2,38 @@ It sometimes comes in very handy to be able to generate a "clean" GPV url with a
 
 Here's my normal Parcel Export Stored Procedure:
 
-    CREATE PROCEDURE GPV.GPVExport_Parcel
-      @idlist text
-    AS
-    select
-      RTRIM(a.PIN) as Parcel_ID,
-      RTRIM(a.Location) as Parcel_Address,
-      RTRIM(a.Owner_name) as Owner1,
-      RTRIM(a.Co_Owner_name) as Owner2,
-      RTRIM(a.ownerAddress) as Address,
-      RTRIM(a.ownercity) + ', ' +  RTRIM(a.ownerstate) + ' ' + RTRIM(a.ownerzip) as CityStZip,
-      case WHEN (a.APR = '3930') THEN 'APR' ELSE RTRIM(a.LandUse) END as [Land Use],
-    cast(cast(a.Acres as money) as varchar) as Acres
-      from gisadmin.TOA_CAMA_TABLE a 
-      inner join iter_charlist_to_table(@idlist, DEFAULT) b on a.pin = b.nstr
-    where a.LANDUSE != 'CONDO MAIN'
-      order by a.Street, a.Number_, a.Owner_Name
-    GO
-
+```sql
+CREATE PROCEDURE GPV.GPVExport_Parcel
+  @idlist text
+AS
+select
+  RTRIM(a.PIN) as Parcel_ID,
+  RTRIM(a.Location) as Parcel_Address,
+  RTRIM(a.Owner_name) as Owner1,
+  RTRIM(a.Co_Owner_name) as Owner2,
+  RTRIM(a.ownerAddress) as Address,
+  RTRIM(a.ownercity) + ', ' +  RTRIM(a.ownerstate) + ' ' + RTRIM(a.ownerzip) as CityStZip,
+  case WHEN (a.APR = '3930') THEN 'APR' ELSE RTRIM(a.LandUse) END as [Land Use],
+cast(cast(a.Acres as money) as varchar) as Acres
+  from gisadmin.TOA_CAMA_TABLE a 
+  inner join iter_charlist_to_table(@idlist, DEFAULT) b on a.pin = b.nstr
+where a.LANDUSE != 'CONDO MAIN'
+  order by a.Street, a.Number_, a.Owner_Name
+GO
+```
 Here's my hack, the alternate export procedure, which generates a URL instead of a spreadsheet:
-
-    CREATE PROCEDURE GPV.GPVExport_Parcel_URL
-      @idlist text
-    AS
-    declare @list varchar(6000)
-    set @list = ''
-    SELECT @list = @list + ',' + a.PIN
-      from gisadmin.TOA_CAMA_TABLE a 
-      inner join iter_charlist_to_table(@idlist, DEFAULT) b on a.pin = b.nstr
-    where a.LANDUSE != 'CONDO MAIN'
-    set @list = right( @list , len( @list ) -1 )
-    set @list = 'http://gis.amherstma.gov/public/viewer.aspx?application=parcelapp&targetids=' + @list 
-    select @list
-    GO
+```sql
+CREATE PROCEDURE GPV.GPVExport_Parcel_URL
+  @idlist text
+AS
+declare @list varchar(6000)
+set @list = ''
+SELECT @list = @list + ',' + a.PIN
+  from gisadmin.TOA_CAMA_TABLE a 
+  inner join iter_charlist_to_table(@idlist, DEFAULT) b on a.pin = b.nstr
+where a.LANDUSE != 'CONDO MAIN'
+set @list = right( @list , len( @list ) -1 )
+set @list = 'http://gis.amherstma.gov/public/viewer.aspx?application=parcelapp&targetids=' + @list 
+select @list
+GO
+```
