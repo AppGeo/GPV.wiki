@@ -1,6 +1,6 @@
 Some of the stored procedures called by the GPV take in a text string containing a comma-delimited list of IDs.  This text string should be converted to a table for use in the stored procedure.  Below is an example list conversion function for SQL Server and Oracle that returns a table of character data.  Depending on your stored procedure, you may want to create other versions of this function to return tables of other data types, such as numbers or dates.
 
-See [Query Stored Procedure]([Query-Stored-Procedure), [Mailing Label Procedure]([Mailing-Label-Stored-Procedure) and [ExportStored Procedure]([Export-Stored-Procedure) for examples of how to use this function in stored procedures.
+See [Query Stored Procedure](Query-Stored-Procedure), [Mailing Label Procedure](Mailing-Label-Stored-Procedure) and [Export Stored Procedure](Export-Stored-Procedure) for examples of how to use this function in stored procedures.
 
 ###Basic Example
 **SQL Server**
