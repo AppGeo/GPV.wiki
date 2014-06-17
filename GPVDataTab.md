@@ -5,6 +5,6 @@ Each layer in the GPV can have one or more data tabs associated with it.  These 
 * **LayerID** - The ID of the GPV layer this data tab is connected to (not null).  Links to [GPVLayer](GPVLayer).
 * **DisplayName** - The name of this data tab on the interface (not null).
 * **ConnectionID** - The database connection for the stored procedure.  If null, defaults to the configuration database.  Links to [GPVConnection](GPVConnection).
-* **StoredProc** - The name of the [stored procedure](DataTab-Stored-Procedure) which provides the data for this data tab (not null).
+* **StoredProc** - The name of the [stored procedure](Data-Tab-Stored-Procedure) which provides the data for this data tab (not null).
 * **SequenceNo** - A number specifying the display order of this data tab (not null). 
 * **Active** - Specifies whether this data tab should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
