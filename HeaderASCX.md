@@ -1,10 +1,10 @@
 At the top level of the GPV code file structure, there is a file called header.ascx.  This file contains only one line of code:
 
-@@<%@ Control Language="C#" ClassName="Header" %>@@
+<%@ Control Language="C#" ClassName="Header" %>
 
 You can add your own HTML to include a logo or links to other web pages, such as the Falmouth search page, shown here:
 
-@@<div>
+<div>
   <table id="headerContent" cellpadding="0" cellspacing="0">
     <tr>
       <td align="left">
@@ -18,4 +18,4 @@ You can add your own HTML to include a logo or links to other web pages, such as
   <script type="text/javascript" language="javascript">
     window.name = "GPV";
   </script>
-</div> @@
+</div>
