@@ -53,5 +53,5 @@ This procedure returns parcel IDs from one of two columns based on a parent ID a
     end GPVPackage;
 
 ###More Examples
-* [Target Parameter Tricks] (SQL Server)
+* [SQL Server] (Target Parameter Tricks )
 * [Amherst Parcel Target Parameters](Amherst-Parcel-Target-Parameters)
