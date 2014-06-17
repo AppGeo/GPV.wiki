@@ -9,5 +9,5 @@ The GPVLayerFunction table specifies various database functions supported by the
  * [Identify Stored Procedure](Identify-Stored-Procedure)
  * [Mailing Label Stored Procedure](Mailing-Label-Stored-Procedure)
  * [Export Stored Procedure](Export-Stored-Procedure)
- * [Target Parameters Stored Procedure](Target-Params-Stored-Procedure)
+ * [Target Parameters Stored Procedure](Target-Parameters-Stored-Procedure)
 * **Active** - Specifies whether this function is available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
