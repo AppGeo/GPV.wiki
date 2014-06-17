@@ -1,4 +1,4 @@
-Given a list of IDs, this stored procedure returns content for a spreadsheet.  This procedure is configured in the **StoredProc** column of [GPVLayerFunction]() when **Function** is set to "export".
+Given a list of IDs, this stored procedure returns content for a spreadsheet.  This procedure is configured in the **StoredProc** column of [GPVLayerFunction](GPVLayerFunction) when **Function** is set to "export".
 
 ###Input
 The first parameter receives a text string containing a comma-delimited list of IDs for the selected features on the map.  This parameter should be defined as type TEXT / NTEXT (SQL Server) or CLOB / NCLOB (Oracle) to handle text strings of any length.  If provided, the optional second parameter receives the role of the current user.
