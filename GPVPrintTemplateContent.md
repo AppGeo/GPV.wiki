@@ -35,4 +35,4 @@ The GPVPrintTemplateContent table defines the graphical elements that can be pla
 * **Active** - Specifies whether this element should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
 
 ###Sample Code
-* [Amherst, MA PrintTemplate and PrintTemplateContent tables in xls format]() (August, 2009, GPV 3.1) **TO DO: retrieve from old wiki**
+* [Amherst, MA PrintTemplate and PrintTemplateContent tables in xls format](https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/AmherstGpvPrintConfig2009.zip) (August, 2009, GPV 3.1)
