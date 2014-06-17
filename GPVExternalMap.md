@@ -15,8 +15,6 @@ will be converted to a URL with substitutions like this for launching:
 
  `http://maps.google.com?ll=42.5346,-71.9334&z=16`
 
-See more [External Map Examples](Externa-Map-Examples)
-
 The following substitution strings are supported:
 
 * {lev} - zoom level (Google-compatible)
