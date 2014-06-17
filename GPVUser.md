@@ -2,7 +2,7 @@ This table assigns roles to users for all modes of authentication.  When impleme
 
 ###Columns
 * **UserName** - The login name of the user (not null), depending on authentication mode:
- * [Windows Authentication](Windows-Authentication|) - The Windows user name, including the domain if necessary
+ * [Windows Authentication](Windows-Authentication) - The Windows user name, including the domain if necessary
  * [Database Authentication](Database-Authentication) - The name to be entered in the GPV login page.
  * [Certificate Authentication](Certificate Authentication) - Either the full Subject entry from the client certificate or, if _CertificateUserField_ is provided in the [Web.config](WebConfig-Settings|) file, the value of the specified field in the Subject entry.
 * **Password** - For [database authentication](Database-Authentication) only, the user's password.  May be entered as clear text or as a 40-character hexadecimal SHA1 hash.
