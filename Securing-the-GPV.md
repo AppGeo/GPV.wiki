@@ -5,7 +5,7 @@ The GPV supports four different modes of authentication.
 
 * [No Authentication](No-Authentication) - Public access.  A login for access to the administrative tools is specified in the Web.config file.
 * [Windows Authentication](Windows-Authentication) - Private access based on Windows logins.
-* [Database Authentication](Database-Authentication) - Private access with user account defined in the [GPVUsers](GPVUsers) table.
+* [Database Authentication](Database-Authentication) - Private access with user account defined in the [GPVUser](GPVUser) table.
 * [Certificate Authentication](Certificate-Authentication) - Private access based on client certificates.
 
 An instance of the GPV can only be set to one of these modes.  Two or more instances of the GPV having different authentication modes can share a single set of configuration tables, letting you manage both public and private capabilities from a centralized configuration.
