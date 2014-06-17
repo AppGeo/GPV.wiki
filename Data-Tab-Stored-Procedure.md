@@ -72,8 +72,6 @@ CREATE PROCEDURE GPV.GPVDataTab_PubParcelBasic
 
 ![](https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/OptOutSales.PNG)
 
-**TO DO: insert OptOutSales.png from old wiki**
-
 ```sql
 CREATE PROCEDURE GPV.GPVDataTab_PubParcelSales
   @parcelid nvarchar(26)
