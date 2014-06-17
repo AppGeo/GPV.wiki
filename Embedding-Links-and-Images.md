@@ -1,4 +1,4 @@
-Links and images can be shown in data tabs and the identify popup window by embedding text with a wiki-like syntax into the data values returned by the [data tab](DataTabStoredProcedure) and [identify](IdentifyStoredProcedure) stored procedures. The column values must begin and end with square brackets and must have one of the following structures:
+Links and images can be shown in data tabs and the identify popup window by embedding text with a wiki-like syntax into the data values returned by the [data tab](Data Tab Stored Procedure) and [identify](Identify Stored Procedure) stored procedures. The column values must begin and end with square brackets and must have one of the following structures:
 
 **Text Link**
 
@@ -33,7 +33,7 @@ Use this when the image is large and must be scaled down to fit into the display
 Optionally you can include the name of the browser window to open in braces after the link URL.  This name can be one of the built-in names used by the JavaScript window.open command ("_blank" for a new window, "_self" for the current window) or your own custom window name.
 
 
-The link URL can point to external resources using the ''http'', ''https'', ''ftp'' or ''mailto'' protocols.  In [data tabs](DataTabStoredProcedure) it also supports a special ''application'' protocol  for internally resetting the GPV based on [URL parameters](URLSyntax).  For instance, the following link URL changes the target layer and selects features in that new layer:
+The link URL can point to external resources using the ''http'', ''https'', ''ftp'' or ''mailto'' protocols.  In [data tabs](Data Tab Stored Procedure) it also supports a special ''application'' protocol  for internally resetting the GPV based on [URL parameters](URLSyntax).  For instance, the following link URL changes the target layer and selects features in that new layer:
 
 ```
 application:targetlayer=Parcels&targetids=30-49-1,30-49-2
@@ -56,7 +56,7 @@ The ''application'' protocol supports the following [[URLSyntax|URL parameters]]
 
 
 **Example**
-This [[DataTabStoredProcedure|datatab]] stored procedure returns a text link to a deed document and a scaled image link to a house photo.
+This [data tab](Data Tab Stored Procedure) stored procedure returns a text link to a deed document and a scaled image link to a house photo.
 
 **SQL Server**
 
