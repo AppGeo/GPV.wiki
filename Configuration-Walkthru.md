@@ -1,6 +1,6 @@
 This section of the GPV wiki provides an overview of the steps necessary to configure a working instance of the GPV including the minimum entries required in the configuration tables. More information is available about each configuration table in the [Database Schema](Database Schema) section of this site. It is necessary that you have read write access to both the configuration tables and code and the web.config file.
 
-**Map Service Configuration**
+### Map Service Configuration
 
 GPV configuration requires a typical Esri ArcGIS Server map service. Here are a few points to consider when defining the map service.
 * The layer names used in the map definition must match the LayerName in the [GPV Layer] (GPVLayer) configuration table. 
@@ -10,26 +10,27 @@ GPV configuration requires a typical Esri ArcGIS Server map service. Here are a 
 * A Municipal Boundary or similar layer should always appear so that there is always a layer turned on.
      * Check your Municipal Boundary values when the map service starts up. If your Min/Max X, Y are off you may need to reset your FullExtent values in the [web.config file](Web.config Settings).
 
-**GPV Configurator**
+### GPV Configurator
 
 GPV configuration activities can be done using a SQL editor directly within the configuration database, or using the GPV Configurator, whichever is more convenient. The GPV Configurator is a Microsoft Access forms-based application that provides and easy way to navigate and manage a GPV viewer configuration. See the [GPV Configurator](GPV Configurator) page for more details.
 
-**Basic Application and Map Configuration of the GPV**
+### Basic Application and Map Configuration of the GPV
 
 _NOTE: In all tables below the GPV prefix precedes the table name. If the prefix was changed during the database setup your table will begin with that prefix instead._
 
 **GPV Application/Map Tab Configuration**
-* Open your SQL manager.
-* Navigate to the Database that stores your GPV tables.
-* Run the List to Table Conversion Function.
-* Edit the [[GPVApplication]] table and enter the information for the minimum following fields.
-** ApplicationID = can be whatever you want this is for  internal tabular use only
-** DisplayName = sets the display name for this instance of the GPV application. You can set up multiple applications for different purposes so choose your name carefully
-** FunctionTab = Allows up to 4 predefined function settings. Comma separated
-** FullExtent = this may change from your municipal extent as set in the web.config to specify a project area
-** CoordinateModes =  Allows choice of one or more predefined settings
-** TrackUse = if you want to track the use of this application instance set 1 for yes 0 for no.
-** About = Metadata text about this application instance that appears when clicking on help
+* Open your SQL manager software.
+* Navigate to the database that stores your GPV tables.
+* Create the [List to Table Conversion Function](List to Table Conversion Function) 
+* Edit the [GPVApplication](GPVApplication) table and enter the information for the minimum following fields.
+     * **ApplicationID** is used within the GPV configuration tables. Use a naming scheme that works for your installation.
+     * **DisplayName** sets the display name for this instance of the GPV application. You can set up multiple applications for different purposes so choose your name carefully.
+     * **FunctionTab** allows up to 4 predefined function settings in a comma separated list.
+     * **FullExtent** may change from your municipal extent as set in the web.config to specify a project area
+     * **CoordinateModes** allows choice of one or more predefined settings.
+     * **TrackUse** logs usage of this application instance. Set 1 for yes 0 for no.
+     * **About** - Metadata text about this application instance that appears when clicking on help
+
 * Edit  the [[GPVMapTab]] table and enter the information for the minimum following fields.
 ** MapTabID = can be whatever you want this is for internal tabular use only
 ** DisplayName = how you would like this map to be titled in this instance of the GPV Application site
@@ -52,7 +53,7 @@ _NOTE: In all tables below the GPV prefix precedes the table name. If the prefix
 ** ShowInLegend = if your Application is set up with a legend do you want this layer to show in the legend, 1 for yes, 0 for no.
 * Once the tables have been edited run the website CheckConfiguration tool (www.yoursitename.com/Admin/CheckConfiguration.aspx)
 
-==GPV Query and Data Tab Configuration==
+**GPV Query and Data Tab Configuration**
 The GPVQuery table controls the selection tab and the pull down on the selection tab. The selection tab is one of the function options that is turned on and off in the GPVApplication table. This tab will appear in the top right section of the GPV. The GPVDataTab table controls the details that will display for the selected feature in your query. The data tabs appear in the lower right section of the GPV. You can have multiple sets of data tabs to display various groupings of details.
 
 Here is a good time to distinguish between a [[MapAndDataIDs|data ID]] and a [[MapAndDataIDs|map ID]]. Some map IDs will have a one-to-many relationship with data IDs. For example let’s think about parcel data. A parcel is the object on the ground taking up area. One parcel can have one property, such as a single family house, or many properties, such as is the case with condos. So the CAMA table might use a MBL field to join to the Parcel polygon layer through the MAP_PAR_ID field. In this case MBL would be your data ID and MAP_PAR_ID would be your map ID. 
