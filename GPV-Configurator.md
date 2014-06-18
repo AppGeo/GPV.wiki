@@ -5,7 +5,7 @@ For the first 8 or so years of the GPV, configuration entries were made directly
 During 2012, a Microsoft Access application was created to provide a set of related forms to make managing the configuration database more intuitive and administrator friendly. These forms are interrelated with each other providing an easy to navigate workflow and look-up entries limited to values existing in related tables. The GPV administrator will still need to use database utilities for managing stored procedures and other DBA tasks, but all configuration work can be done within the GPV Configurator.
 
 
-The first version of the GPV Configurator was released to the GPV User Group in early March of 2013. This version provides form-based editing of the core GPV tables, but also allows direct database editing of all tables, including those without forms. Future versions of the GPV Configurator will include forms for other tables, additional validation and check configuration capabilities, and - like the GPV itself - other [EnhancementSuggestions|Enhancement Suggestions] that the user group identifies and promotes.
+The first version of the GPV Configurator was released to the GPV User Group in early March of 2013. This version provides form-based editing of the core GPV tables, but also allows direct database editing of all tables, including those without forms. Future versions of the GPV Configurator will include forms for other tables, additional validation and check configuration capabilities, and - like the GPV itself - other enhancement suggestions that the user group identifies and promotes.
 
 
 ##Using the GPV Configurator
