@@ -3,40 +3,22 @@ This section of the GPV wiki provides an overview of the steps necessary to conf
 **Map Service Configuration**
 
 GPV configuration requires a typical Esri ArcGIS Server map service. Here are a few points to consider when defining the map service.
-     * The layer names used in the map definition must match the LayerName in the [GPV Layer] (GPVLayer) configuration table. 
-     * Add some basic layers that you would like to appear in your GPV Application. A good start is Parcels, Town Boundaries, Road Names, and Buildings.
-     * Scale trapping/thresholds are honored.
-     * Layers draw in order that they appear in the .mxd.
-     * A Municipal Boundary or similar layer should always appear so that there is always a layer turned on.
-          * Check your Municipal Boundary values when the map service starts up. If your Min/Max X, Y are off you may need to reset your FullExtent values in the [web.config file](Web.config Settings).
-
-
-
-
-
-
-
-**[GPV Configurator](GPV Configurator)**
-
-The GPV Configurator is a Microsoft Access forms-based application that provides and easy way to navigate and manage a GPV viewer configuration.  Note that the instructions on this page were written prior to the development of the GPV Configurator.  GPV configuration activities can be done directly within the configuration database, or using the GPV Configurator, whichever is more convenient.  See the [GPV Configurator|GPV Configurator page]for more details.
-
-
-==Basic Application and Map Configuration of the GPV==
-
-NOTE: In all tables below the GPV prefix precedes the table name. If the prefix was changed during the database setup your table will begin with that prefix instead.
-
-More information is available about each table and their respective layers in the [[DatabaseSchema|Database Schema]] section of this site. These are the minimum changes that you need to make to the tables to set up a GPV site. In addition, although you most likely have a map service set up that will require minimal changes additional instructions are provided for setting up a basic map service for the GPV. Also it is important that you have read write access to  your SQL tables and code and the web.config file.
-NOTE: In all tables below the GPV prefix precedes the table name. If the prefix was changed during the database setup your table will begin with that prefix instead.
-
-'''Map Service Configuration Notes'''
+* The layer names used in the map definition must match the LayerName in the [GPV Layer] (GPVLayer) configuration table. 
 * Add some basic layers that you would like to appear in your GPV Application. A good start is Parcels, Town Boundaries, Road Names, and Buildings.
-* Layer names and the names in your tables have to match.
 * Scale trapping/thresholds are honored.
 * Layers draw in order that they appear in the .mxd.
-* Municipal Boundary should always appear so that there is always a layer turned on.
-** Check your Municipal Boundary values when the map service starts up. If your Min/Max X, Y are off you may need to reset your FullExtent values in the web.config file.
+* A Municipal Boundary or similar layer should always appear so that there is always a layer turned on.
+     * Check your Municipal Boundary values when the map service starts up. If your Min/Max X, Y are off you may need to reset your FullExtent values in the [web.config file](Web.config Settings).
 
-'''GPV Application/Map Tab Configuration'''
+**GPV Configurator**
+
+GPV configuration activities can be done using a SQL editor directly within the configuration database, or using the GPV Configurator, whichever is more convenient. The GPV Configurator is a Microsoft Access forms-based application that provides and easy way to navigate and manage a GPV viewer configuration. See the [GPV Configurator](GPV Configurator) page for more details.
+
+**Basic Application and Map Configuration of the GPV**
+
+_NOTE: In all tables below the GPV prefix precedes the table name. If the prefix was changed during the database setup your table will begin with that prefix instead._
+
+**GPV Application/Map Tab Configuration**
 * Open your SQL manager.
 * Navigate to the Database that stores your GPV tables.
 * Run the List to Table Conversion Function.
