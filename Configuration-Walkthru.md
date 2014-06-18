@@ -43,21 +43,18 @@ _NOTE: In all tables below the GPV prefix precedes the table name. If the prefix
 * Edit the [GPVLayer](GPVLayer) table and enter the information for the minimum following fields. This table defines which layers are going to display from your map service.
      * **LayerID** is ID name used within the GPV configuration tables to refer to this layer. Use a naming scheme that works for your installation.
      * **LayerName** exact name of the layer as it appears in the ArcGIS Server map service.
-     * **KeyField** is the name of the key field in the layer (i.e. OBJECTID, etc.). This allows features of this layer to be identified and selected in stored procedures defined later. 
-
-_NOTE: the GPV does not use the feature attribute tables at all for queries. Only shapes and IDs are pulled from these feature classes_
-
+     * **KeyField** is the name of the key field in the layer (i.e. OBJECTID, etc.). This allows features of this layer to be identified and selected in stored procedures defined later. _NOTE: the GPV does not use the feature attribute tables at all for queries. Only shapes and IDs are pulled from these feature classes.  Feature attributes are selected from database tables using stored procedures._
 * Edit the [GPVMapTabLayer](GPVMapTabLayer) table and enter the information for the minimum following fields. Each row in this table defines a distinct layer to be shown on the map.
      * **MapTabID** the ID name of the GPVMapTab.MapTabID that you entered above.
      * **LayerID** the ID name of the GPVLayer.LayerID that was given to the layers to appear in the map tab.
-     * **AllowTarget** defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – may want to change later on when setting up queries
-     * **AllowSelection** defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – may want to change later on when setting up queries
+     * **AllowTarget** defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – you might change this later when setting up queries.
+     * **AllowSelection** defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – you might change this later when setting up queries.
      * **ShowInLegend** if your Application is set up with a legend do you want this layer to show in the legend, 1 for yes, 0 for no.
 
 * Once the tables have been edited run the website CheckConfiguration tool (www.yoursitename.com/Admin/CheckConfiguration.aspx)
 
 **GPV Query and Data Tab Configuration**
-The GPVQuery table controls the selection tab and the pull down on the selection tab. The selection tab is one of the function options that is turned on and off in the GPVApplication table. This tab will appear in the top right section of the GPV. The GPVDataTab table controls the details that will display for the selected feature in your query. The data tabs appear in the lower right section of the GPV. You can have multiple sets of data tabs to display various groupings of details.
+The [GPVQuery](GPVQuery) table controls the selection tab and the pull down on the selection tab. The selection tab is one of the function options that is turned on and off in the [GPVApplication](GPVApplication) table. This tab will appear in the top right section of the GPV. The [GPVDataTab](GPVDatatab) table controls the details that will display for the selected feature in your query. The data tabs appear in the lower right section of the GPV. You can have multiple sets of data tabs to display various groupings of details.
 
 Here is a good time to distinguish between a [[MapAndDataIDs|data ID]] and a [[MapAndDataIDs|map ID]]. Some map IDs will have a one-to-many relationship with data IDs. For example let’s think about parcel data. A parcel is the object on the ground taking up area. One parcel can have one property, such as a single family house, or many properties, such as is the case with condos. So the CAMA table might use a MBL field to join to the Parcel polygon layer through the MAP_PAR_ID field. In this case MBL would be your data ID and MAP_PAR_ID would be your map ID. 
 
