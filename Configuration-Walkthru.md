@@ -21,36 +21,39 @@ _NOTE: In all tables below the GPV prefix precedes the table name. If the prefix
 **GPV Application/Map Tab Configuration**
 * Open your SQL manager software.
 * Navigate to the database that stores your GPV tables.
-* Create the [List to Table Conversion Function](List to Table Conversion Function) 
-* Edit the [GPVApplication](GPVApplication) table and enter the information for the minimum following fields.
-     * **ApplicationID** is used within the GPV configuration tables. Use a naming scheme that works for your installation.
+* Create the [List to Table Conversion Function](List to Table Conversion Function) which is used to manage lists selected features with stored procedures.
+* Edit the [GPVApplication](GPVApplication) table and enter the information for the minimum following fields. An application is the highest level of GPV configuration.
+     * **ApplicationID** is the ID name used within the GPV configuration tables to refer to this application. Use a naming scheme that works for your installation.
      * **DisplayName** sets the display name for this instance of the GPV application. You can set up multiple applications for different purposes so choose your name carefully.
      * **FunctionTab** allows up to 4 predefined function settings in a comma separated list.
      * **FullExtent** may change from your municipal extent as set in the web.config to specify a project area
      * **CoordinateModes** allows choice of one or more predefined settings.
      * **TrackUse** logs usage of this application instance. Set 1 for yes 0 for no.
-     * **About** - Metadata text about this application instance that appears when clicking on help
+     * **About** provides metadata text about this application instance that appears when clicking on help.
+* Edit the [GPVMapTab](GPVMapTab) table and enter the information for the minimum following fields. A map tab is a thematic list of layers shown on the map.
+     * **MapTabID** is the ID name used within the GPV configuration tables to refer to this map tab. Use a naming scheme that works for your installation.
+     * **DisplayName** is the title of the map tab in this instance of the GPV Application site.
+     * **MapHost** the name or IP of the machine that is hosting your ArcGIS Server map service.
+     * **MapService** the name of your map service.
+     * **DataFrame** can be set to a specific data frame if you have multiple data frames set up within the map service definition.
+* Edit the [GPVApplicationMapTab](GPVApplicationMapTab) table and enter the information for the minimum following fields. This table links your map tab to your application.
+     * **ApplicationTabID** the ID name of the GPVApplication.ApplicationID that you entered above.
+     * **MapTabID** the ID name of the GPVMapTab.MapTabID that you entered above.
+     * **SequenceNo** this will set the map tab display order once you have defined multiple map tabs.
+* Edit the [GPVLayer](GPVLayer) table and enter the information for the minimum following fields. This table defines which layers are going to display from your map service.
+     * **LayerID** is ID name used within the GPV configuration tables to refer to this layer. Use a naming scheme that works for your installation.
+     * **LayerName** exact name of the layer as it appears in the ArcGIS Server map service.
+     * **KeyField** is the name of the key field in the layer (i.e. OBJECTID, etc.). This allows features of this layer to be identified and selected in stored procedures defined later. 
 
-* Edit  the [[GPVMapTab]] table and enter the information for the minimum following fields.
-** MapTabID = can be whatever you want this is for internal tabular use only
-** DisplayName = how you would like this map to be titled in this instance of the GPV Application site
-** MapHost = the name or IP of the machine that is hosting your ArcIMS map service
-** MapService = the name of your map service
-** DataFrame = if using an ArcMap service this can be set to a specific data frame if you have multiple data frames set up in the .mxd
-* Edit the [[GPVApplicationMapTab]] table and enter the information for the minimum following fields. This table links your map tab to your application.
-** ApplicationTabID = put in the name of the ApplicationID that you entered above
-** MapTabID = put in the name of the MapTabID that you entered above
-** SequenceNo = this will set in what order the map tab will display once you have multiple map tabs set up.
-* Edit the [[GPVLayer]] table and enter the information for the minimum following fields. This table will define what layers are going to display from your map service.
-** LayerID = can be whatever you want for internal tabular use only
-** LayerName = exact name of the layer as it appears in ArcIMS
-** KeyField = type in the name of the key field in the layer (i.e. OBJECTID, etc.). This allows a layer to be identifiable later on. NOTE: the GPV does not use the feature attribute tables at all for queries. Only shapes and IDs are pulled from these feature classes
-* Edit the [[GPVMapTabLayer]] table and enter the information for the minimum following fields.
-** MapTabID = the ID name that you gave the map tab that you set up earlier
-** LayerID = the ID name that was given to the layers to appear in the map tab.
-** AllowTarget = defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – may want to change later on when setting up queries
-** AllowSelection = defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – may want to change later on when setting up queries
-** ShowInLegend = if your Application is set up with a legend do you want this layer to show in the legend, 1 for yes, 0 for no.
+_NOTE: the GPV does not use the feature attribute tables at all for queries. Only shapes and IDs are pulled from these feature classes_
+
+* Edit the [GPVMapTabLayer](GPVMapTabLayer) table and enter the information for the minimum following fields. Each row in this table defines a distinct layer to be shown on the map.
+     * **MapTabID** the ID name of the GPVMapTab.MapTabID that you entered above.
+     * **LayerID** the ID name of the GPVLayer.LayerID that was given to the layers to appear in the map tab.
+     * **AllowTarget** defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – may want to change later on when setting up queries
+     * **AllowSelection** defines whether or not this can be a target layer 1 for yes, 0 for no. NOTE – may want to change later on when setting up queries
+     * **ShowInLegend** if your Application is set up with a legend do you want this layer to show in the legend, 1 for yes, 0 for no.
+
 * Once the tables have been edited run the website CheckConfiguration tool (www.yoursitename.com/Admin/CheckConfiguration.aspx)
 
 **GPV Query and Data Tab Configuration**
