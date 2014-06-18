@@ -5,7 +5,7 @@ The General Purpose Viewer is an ASP.NET web application that integrates web map
 
 ###Installation
 * [Prerequisites](Installation Prerequisites)
-* Configuration Database
+* [Configuration Database](Configuration Database)
 * Web Application Creation
 
 ###Configuration
