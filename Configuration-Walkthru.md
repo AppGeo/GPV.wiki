@@ -1,3 +1,21 @@
+This section of the GPV wiki provides an overview of the steps necessary to configure a working instance of the GPV including the minimum entries required in the configuration tables. More information is available about each configuration table in the [Database Schema](Database Schema)section of this site.  
+
+Before exploring the required configuration tables the following items should be reviewed:
+
+**Map Service Configuration**
+An Esri ArcGIS Server map service is required.  The GPV set up that will require minimal changes additional instructions are provided for setting up a basic map service for the GPV. 
+* Add some basic layers that you would like to appear in your GPV Application. A good start is Parcels, Town Boundaries, Road Names, and Buildings.
+* Layer names and the names in your tables have to match.
+* Scale trapping/thresholds are honored.
+* Layers draw in order that they appear in the .mxd.
+* Municipal Boundary should always appear so that there is always a layer turned on.
+** Check your Municipal Boundary values when the map service starts up. If your Min/Max X, Y are off you may need to reset your FullExtent values in the web.config file.
+
+
+Also it is important that you have read write access to  your SQL tables and code and the web.config file.
+NOTE: In all tables below the GPV prefix precedes the table name. If the prefix was changed during the database setup your table will begin with that prefix instead.
+
+
 * [[SecuringTheGPV|Securing the GPV]]
 * [[ManagingLayers|Managing Layers]]
 * [[ZonesAndLevels|Zones and Levels]]
