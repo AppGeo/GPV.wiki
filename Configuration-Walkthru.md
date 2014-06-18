@@ -1,9 +1,8 @@
-This section of the GPV wiki provides an overview of the steps necessary to configure a working instance of the GPV including the minimum entries required in the configuration tables. More information is available about each configuration table in the [Database Schema](Database Schema)section of this site.  
-
-Before exploring the required configuration tables the following items should be reviewed:
+This section of the GPV wiki provides an overview of the steps necessary to configure a working instance of the GPV including the minimum entries required in the configuration tables. More information is available about each configuration table in the [Database Schema](Database Schema) section of this site.  
 
 **Map Service Configuration**
-An Esri ArcGIS Server map service is required.  The GPV set up that will require minimal changes additional instructions are provided for setting up a basic map service for the GPV. 
+
+GPV configuration requires a typical Esri ArcGIS Server map service. The layer names used in the map definition are also used in the Layer configuration tableHere are a few points to consider
 * Add some basic layers that you would like to appear in your GPV Application. A good start is Parcels, Town Boundaries, Road Names, and Buildings.
 * Layer names and the names in your tables have to match.
 * Scale trapping/thresholds are honored.
