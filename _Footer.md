@@ -1,5 +1,4 @@
 [Home](Home) |
-[Installation]() |
 [Security](Securing-the-GPV) |
 [Database Schema](Database-Schema) |
 [Web.config Settings](Web.config-Settings) |
