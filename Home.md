@@ -12,6 +12,7 @@ The General Purpose Viewer is an ASP.NET web application that integrates web map
 * [Database Schema](Database-Schema)
 * [Web.config Settings](Web.config-Settings)
 * [Stored Procedures](Stored-Procedures)
+* [Securing the GPV](Securing the GPV)
 
 ###Integration
 * [Integrating the GPV](Integrating-the-GPV)
