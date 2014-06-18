@@ -13,7 +13,7 @@ Before you run the following scripts, you have the option to change the prefix o
 * Navigate to the Database/Schema where you plan to set up your GPV configuration tables.
 * Open each of the following script files, change the "set @prefix=" value, if desired, and then execute the scripts in order.
 
-1. **SQLServer_Create.sql** - creates configuration tables
-2. **SQLServer_AddConstraints** - add database integrity constraints to the configuration database
-3. **SQLServer_LoadMailingLabels** - Inserts standard mailing label definitions into the MailingLabel table
-4. **SQLServer_InsertPrintTemplate** - Inserts default print template definitions into the PrintTemplate and PrintTemplateContent tables
+     1. **SQLServer_Create.sql** - creates configuration tables
+     2. **SQLServer_AddConstraints** - add database integrity constraints to the configuration database
+     3. **SQLServer_LoadMailingLabels** - Inserts standard mailing label definitions into the MailingLabel table
+     4. **SQLServer_InsertPrintTemplate** - Inserts default print template definitions into the PrintTemplate and PrintTemplateContent tables
