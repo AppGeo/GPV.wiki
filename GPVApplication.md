@@ -4,7 +4,7 @@ A GPV application is a set of maps, an optional set of layers enabled for featur
 * **ApplicationID** - A unique identifier for this application (not null).  This can be the same as the display name.  Links to [GPVApplicationMapTab](GPVApplicationMapTab), [GPVApplicationMarkupCategory](GPVApplicationMarkupCategory), [GPVApplicationPrintTemplate](GPVApplicationPrintTemplate).
 * **DisplayName** - The name of this application that is displayed to the user (not null).
 * **AuthorizedRoles** - A comma separated list of roles that are authorized to start this application.  If null, defaults to "public" which allows for unrestricted access.
-* **FunctionTabs** - The function tabs to display to the right of the map, either "none", "all", or any combination of "selection", "legend", "location" or "markup" separated by commas.  If null, no function tabs will be displayed (map-only mode).
+* **FunctionTabs** - The function tabs to display to the right of the map, either "none", "all", or any combination of `New at 4.1` "search", "selection", "legend", "location" or "markup" separated by commas.  If null, no function tabs will be displayed (map-only mode).
 * **DefaultMapTab** - The ID of the map tab to activate when this application starts.  If null and not specified in the URL, the first map tab is activated.
 * **DefaultAction** - The selection tool action to activate.  Valid values are "select", "findallwithin", "findnearest1", "findnearest2", "findnearest3", "findnearest4" and "findnearest5".  If null, defaults to "select".
 * **DefaultTargetLayer** - The ID of the layer to set as the target layer.  If null, defaults to the first target layer listed.
@@ -14,12 +14,14 @@ A GPV application is a set of maps, an optional set of layers enabled for featur
 * **FullExtent** - The full extent for this application specified as four comma-separated numbers: minimum X, minimum Y, maximum X, maximum Y.  If null, defaults to the full extent defined in Web.config.
 * **OverviewMapID** - The ID of a map tab that will be displayed as the overview map on the Location function tab.  Required if the Location function tab has been made available.
 * **CoordinateModes**- The types of coordinates to display on the map using the coordinates tool.  Valid values are "dms" (degrees, minutes, seconds), "dd" (decimal degrees), "ne" (northing/easting) and "usng" (U.S. National Grid).  Multiple values can be specified, separated by commas.  If null, defaults to "ne".
-* **AllowMapTabScroll** - Specifies whether left-right map tab scrolling should be enabled for this application, 1 for yes and 0 for no. If null, defaults to 0 (no).
-* **AllowDataTabScroll** - Specifies whether left-right data tab scrolling should be enabled for this application, 1 for yes and 0 for no. If null, defaults to 0 (no).
 * **ZoneLevelID** - The ID of the zone/level specification to use in this application.  If null, zones and level will not be enabled in the application.
 * **TrackUse** - Specifies whether usage tracking should be enabled for this application, 1 for yes and 0 for no. If null, defaults to 0 (no).
 * **About** - Provides information about this application.  This is shown at the top of the Help page.
 * **Active** - Specifies whether this application should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
+<br/><br/>
+* `Removed at 4.1` **AllowMapTabScroll** - As of version 4.0 map tabs are always scrollable.
+* `Removed at 4.1` **AllowDataTabScroll** - As of version 4.0 data tabs are always scrollable.
+
 
 ###Deactivation
 Deactivating an application will automatically deactivate all [map tabs](GPVMapTab), [zone/level specifications](GPVZoneLevel), [markup categories](GPVMarkupCategory) and [print templates](GPVPrintTemplate) that are solely dependent upon it.
