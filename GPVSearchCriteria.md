@@ -1,3 +1,5 @@
+`New at 4.1`
+
 Each [search](GPVSearch) form in the GPV must have one or more search criteria associated with it.  Each of these appear as a descriptive text label followed by an input field (text box or dropdown list).  Any number of search criteria can be specified for a search.  The GPV will provide a scroll if there are more than can fit in the panel.
 
 * **SearchCriteriaID** - The unique identifier for this input field (not null).
