@@ -10,3 +10,9 @@ See the following pages for changes at version 4.1.
 * [[Search Stored Procedure]]
 * [[Search Autocomplete Stored Procedure]]
 * [[Search Lookup Stored Procedure]]
+
+Changes are flagged with these markers.
+
+* `New at 4.1`
+* `Renamed at 4.1`
+* `Removed at 4.1`
