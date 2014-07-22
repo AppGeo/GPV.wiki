@@ -1,12 +1,12 @@
 `New at 4.1`
 
-Each [search](GPVSearch) form in the GPV must have one or more search criteria associated with it.  Each of these appear as a descriptive text label followed by an input field (text box or dropdown list).  Any number of search criteria can be specified for a search.  The GPV will provide a scroll if there are more than can fit in the panel.
+Each [search](GPVSearch) form in the GPV must have one or more input fields associated with it.  Each of these appear as a descriptive text label followed by a text box or dropdown list.  Any number of input fields can be specified for a search.  The GPV will provide a scroll if there are more than can fit in the panel.
 
-* **SearchCriteriaID** - The unique identifier for this input field (not null).
+* **FieldID** - The unique identifier for this input field (not null).
 * **SearchID** - The ID of the GPV search this input field is connected to (not null).  Links to [[GPVLayer]].
 * **DisplayName** - The label to appear next to this input field (not null).
 * **ColumnName** - The column to query in the SQL SELECT statement for this input (not null).  Can be any valid column expression, including a computation or function.
-* **SearchCriteriaType** - The type of input field to provide (not null).  One of:
+* **FieldType** - The type of input field to provide (not null).  One of:
   * _autocomplete_ - Provides a text box which shows valid values in a list as the user types.
   * _between_ - Provides two text boxes for searching a range of numeric values.
   * _lookup_ - Provides a dropdown list of valid values.
