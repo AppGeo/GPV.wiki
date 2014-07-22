@@ -1,10 +1,25 @@
-The code of the GPV never directly accesses database tables and views.  Instead, all access to tabular data is mediated by stored procedures in the database.  These procedures have well-defined inputs and outputs and hide the complexity of business logic from the GPV.  Be sure you understand the difference between [map and data IDs](Map-and-Data-IDs) before authoring your stored procedures.
+In most cases the GPV does not directly accesses database tables and views.  Instead, access to tabular data is mediated by stored procedures in the database.  These procedures have well-defined inputs and outputs and hide the complexity of business logic from the GPV.  Be sure you understand the difference between [map and data IDs](Map-and-Data-IDs) before authoring your stored procedures.
 
 <table border="0">
   <tr>
     <td><b>Stored Procedure</b></td>
     <td><b>Input</b></td>
     <td><b>Output</b></td>
+  </tr>
+  <tr>
+    <td><code>New at 4.1</code><br/><a href="Search-Stored-Procedure">Search</a></td>
+    <td>none</td>
+    <td>single result set with one row</td>
+  </tr>
+  <tr>
+    <td><code>New at 4.1</code><br/><a href="Search-Autocomplete-Stored-Procedure">Search Autocomplete</a></td>
+    <td>text</td>
+    <td>single result set with multiple rows</td>
+  </tr>
+  <tr>
+    <td><code>New at 4.1</code><br/><a href="Search-Lookup-Stored-Procedure">Search Lookup</a></td>
+    <td>none</td>
+    <td>single result set with multiple rows</td>
   </tr>
   <tr>
     <td><a href="Query-Stored-Procedure">Query</a></td>
