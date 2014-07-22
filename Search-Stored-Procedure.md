@@ -48,16 +48,16 @@ end GPVPackage;
 create or replace package body GPVPackage as
   procedure GPVSearch_Parcels(io_cursor out t_cursor) is
     begin
-    open io_cursor for select 'SELECT b.gpin as "MapID", 
-      a.parcel_id as "DataId", 
-      a.prop_street as "Address", 
-      a.prop_city as "City", 
-      a.owner1 as "Owner", 
-      a.legal_acreage as "Acres"
-      from parcel_base a 
-      inner join gpin_table b on a.parcel_id = b.pin
-      WHERE {0}
-      order by a.prop_street' from dual;
+    open io_cursor for select 'SELECT b.gpin as "MapID", ' ||
+      'a.parcel_id as "DataId", ' ||
+      'a.prop_street as "Address", ' ||
+      'a.prop_city as "City", ' ||
+      'a.owner1 as "Owner", ' ||
+      'a.legal_acreage as "Acres" ' ||
+      'from parcel_base a ' ||
+      'inner join gpin_table b on a.parcel_id = b.pin ' ||
+      'WHERE {0} ' ||
+      'order by a.prop_street' from dual;
     end GPVSearch_Parcels;
 end GPVPackage;
 ```
