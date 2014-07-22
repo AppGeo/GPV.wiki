@@ -14,7 +14,7 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 * [[GPVProximity]] - defines named search distances.
 * [[GPVQuery]] - defines the queries associated with layers.
 * `New at 4.1` [[GPVSearch]] - defines search forms associated with layers.
-* `New at 4.1` [[GPVSearchCriteria]] - specifies individual search criteria for each search form.
+* `New at 4.1` [[GPVSearchInputField]] - specifies individual search input fields for each search form.
 
 **Zones and Levels**
 * [[GPVLevel]] - lists the levels available in an application.
