@@ -3,7 +3,7 @@
 Each [search](GPVSearch) form in the GPV must have one or more input fields associated with it.  Each of these appear as a descriptive text label followed by a text box or dropdown list.  Any number of input fields can be specified for a search.  The GPV will provide a scroll if there are more than can fit in the panel.
 
 * **FieldID** - The unique identifier for this input field (not null).
-* **SearchID** - The ID of the GPV search this input field is connected to (not null).  Links to [[GPVLayer]].
+* **SearchID** - The ID of the GPV search this input field is connected to (not null).  Links to [[GPVSearch]].
 * **DisplayName** - The label to appear next to this input field (not null).
 * **ColumnName** - The column to query in the SQL SELECT statement for this input (not null).  Can be any valid column expression, including a computation or function.
 * **FieldType** - The type of input field to provide (not null).  One of:
