@@ -22,13 +22,13 @@ The GPVPrintTemplateContent table defines the graphical elements that can be pla
 * **FillColor** - The [color](http://en.wikipedia.org/wiki/Web_color) for filling the interior of this element's box.  If null, the box is not filled.
 * **OutlineColor** - The [color](http://en.wikipedia.org/wiki/Web_color) of the outline of this element's box.  If this or **OutlineWidth** is null, the outline is not drawn.
 * **OutlineWidth** - The width of the outline of this element's box in pixels.  If this or **OutlineColor** is null, the outline is not drawn.
-* **LegendColumnWidth** - The width of a column in the legend in inches when **ContentType** is _legend_.  Text in the legend will be truncated to this width.  If null, defaults to a calculated width based on the **TextSize**.
+* **LegendColumnWidth** - The width of a column in the legend in inches when **ContentType** is _legend_.  Text in the legend will be truncated to this width.  If null, defaults to a calculated width based on the **FontSize**.
 * **Text** - The text to draw when **ContentType** is _text_.
-* **TextFont** - The name of the font for drawing text when **ContentType** is _date_, _scale_, _text_ or _title_.  Valid values are _Courier_, _Helvetica_ and _Times Roman_.  If null, defaults to _Helvetica_.
 * **TextAlign** - The horizontal alignment of the text relative to the box when **ContentType** is _date_, _scale_, _text_ or _title_.  Valid values are _left_, _center_ and _right_.  If null, defaults to _center_.
-* **TextSize** - The size of the text in points when **ContentType** is _date_, _scale_, _text_ or _title_.  If null, defaults to 12 points.
-* **TextBold** - Specifies whether to display text in bold, 1 for yes and 0 for no, when **ContentType** is _date_, _scale_, _text_ or _title_.  If null, defaults to 0 (no).
 * **TextWrap** - Specifies whether to wrap text in the box, 1 for yes and 0 for no, when **ContentType** is _date_, _scale_, _text_ or _title_.  If null, defaults to 0 (no).  When wrapping is off, the text draws at the bottom of the box and will extend outside of the box if it is too long.  When wrapping is on, the text starts drawing at the top of the box, wraps lines of text down the box, and cuts off excess text if it's too long.
+* **FontFamily** - The name of the font for drawing text when **ContentType** is _date_, _scale_, _text_ or _title_.  Valid values are _Courier_, _Helvetica_ and _Times Roman_.  If null, defaults to _Helvetica_. `Renamed at 4.1` formerly **TextFont**.
+* **FontSize** - The size of the text in points when **ContentType** is _date_, _scale_, _text_ or _title_.  If null, defaults to 12 points. `Renamed at 4.1` formerly **TextSize**.
+* **FontBold** - Specifies whether to display text in bold, 1 for yes and 0 for no, when **ContentType** is _date_, _scale_, _text_ or _title_.  If null, defaults to 0 (no). `Renamed at 4.1` formerly **TextBold**.
 * **FileName** - The name of a file containing content for this element depending on **ContentType** as follows:
  * _image_ - An image file found in the _Images/Print_ directory of the GPV website.
  * _text_ - When **Text** is null, a text file found in the _Text/Print_ directory of the GPV website.
