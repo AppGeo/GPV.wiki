@@ -27,7 +27,7 @@ Normally, when map features have a one-to-one relationship with database rows, t
 This procedure returns the address, city and size in acres for properties that are greater than 10 acres.
 
 **SQL Server**
-
+```sql
     create procedure GPVQuery_ParcelsLarge
     @idlist ntext
     as
@@ -42,9 +42,9 @@ This procedure returns the address, city and size in acres for properties that a
       and a.legal_acreage >= 10
       order by a.prop_street
     go
-
+```
 **Oracle**
-
+```sql
     create or replace package GPVPackage as
       type t_cursor is ref cursor;
       procedure GPVQuery_ParcelsLarge(gpinlist in nclob, io_cursor out t_cursor);
@@ -66,3 +66,4 @@ This procedure returns the address, city and size in acres for properties that a
           order by a.prop_street;
         end GPVQuery_ParcelsLarge;
     end GPVPackage;
+```
