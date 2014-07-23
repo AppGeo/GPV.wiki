@@ -1,6 +1,6 @@
 `New at 4.1`
 
-Each layer in the GPV can have one or more search forms associated with it.  These searches appear in the top dropdown list on the Search function tab.  When a search is selected the user is given a form of [search criteria](GPVSearchCriteria) to fill in.
+Each layer in the GPV can have one or more search forms associated with it.  These searches appear in the top dropdown list on the Search function tab.  When a search is selected the user is given a form with [input fields](GPVSearchInputField) for specifying the search criteria.
 
 * **SearchID** - The unique identifier for this search (not null).
 * **LayerID** - The ID of the GPV layer this search is connected to (not null).  Links to [[GPVLayer]].
