@@ -1,6 +1,6 @@
 `New at 4.1`
 
-This stored procedure provides valid values for a dropdown list in a search form.  It is configured in the **StoredProc** column of [[GPVSearchCriteria]] when **SearchCriteriaType** is set to _lookup_.
+This stored procedure provides valid values for a dropdown list in a search form.  It is configured in the **StoredProc** column of [[GPVSearchInputField]] when **FieldType** is set to _lookup_.
 
 ###Input
 This stored procedure does not normally take any parameters.  If provided, the optional single parameter receives the role of the current user.
