@@ -8,7 +8,7 @@ In most cases the GPV does not directly accesses database tables and views.  Ins
   </tr>
   <tr>
     <td><code>New at 4.1</code><br/><a href="Search-Stored-Procedure">Search</a></td>
-    <td>none</td>
+    <td></td>
     <td>single result set with one row</td>
   </tr>
   <tr>
@@ -18,7 +18,7 @@ In most cases the GPV does not directly accesses database tables and views.  Ins
   </tr>
   <tr>
     <td><code>New at 4.1</code><br/><a href="Search-Lookup-Stored-Procedure">Search Lookup</a></td>
-    <td>none</td>
+    <td></td>
     <td>single result set with multiple rows</td>
   </tr>
   <tr>
