@@ -13,7 +13,7 @@ A single SQL result set containing multiple rows and one column of valid values.
 
 
 ###Basic Example
-This procedure returns valid property owner names for the search autocomplete function.
+This procedure returns a list of real property map numbers.
 
 **SQL Server**
 ```sql
