@@ -10,6 +10,7 @@ See the following pages for changes at version 4.1.
 * [[Search Stored Procedure]]
 * [[Search Autocomplete Stored Procedure]]
 * [[Search Lookup Stored Procedure]]
+* [[Embedding Links and Images]]
 
 Changes are flagged with these markers.
 
