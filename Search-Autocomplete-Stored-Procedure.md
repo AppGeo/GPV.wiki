@@ -1,6 +1,6 @@
 `New at 4.1`
 
-This stored procedure provides valid values for a search input field based on partial text entered by the user.  It is configured in the **StoredProc** column of [[GPVSearchCriteria]] when **SearchCriteriaType** is set to _autocomplete_.
+This stored procedure provides valid values for a search input field based on partial text entered by the user.  It is configured in the **StoredProc** column of [[GPVSearchInputField]] when **FieldType** is set to _autocomplete_.
 
 ###Input
 The first parameter receives the partial text string entered by the user.  If provided, the optional second parameter receives the role of the current user.
