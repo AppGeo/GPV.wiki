@@ -8,7 +8,7 @@ This procedure is configured in the **StoredProc** column of [[GPVSearch]].
 This stored procedure does not normally take any parameters.  If provided, the optional single parameter receives the role of the current user.
 
 ###Processing
-The stored procedure should return a single row and column containing the text of a SQL SELECT statement that will perform the search.  This SELECT statement should specify a WHERE clause but in place of any search conditions it should provide the substitution string "{0}".  When performing a search the GPV will substitute "{0}" with the ColumnNames in the [[GPVSearchCriteria]] table and parameterized values provided by the user on the search form.
+The stored procedure should return a single row and column containing the text of a SQL SELECT statement that will perform the search.  This SELECT statement should specify a WHERE clause but in place of any search conditions it should provide the substitution string "{0}".  When performing a search the GPV will substitute "{0}" with the ColumnNames in the [[GPVSearchInputField]] table and parameterized values provided by the user on the search form.
 
 ###Output
 A single SQL result set containing multiple rows and columns.  The column names and data values will appear in the grid exactly as the are provided in this result set, so alias column names and format the data as necessary.  
