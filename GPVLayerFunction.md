@@ -2,7 +2,7 @@ The GPVLayerFunction table specifies various database functions supported by the
 
 ###Columns
 * **LayerID** - The ID of the GPV layer this function is connected to (not null). Links to [GPVLayer](GPVLayer).
-* **FunctionName** - The type of function, one of "maptip", "identify", "mailinglabel", "export", or "targetparams" (not null).  `Renamed at 4.1` formerly **Function**.
+* **FunctionName** - The type of function, one of "maptip", "identify", "mailinglabel", "export", or "targetparams" (not null).  `Renamed at 4.1` Formerly **Function**.
 * **ConnectionID** - The database connection for the stored procedure. If null, defaults to the configuration database. Links to [GPVConnection](GPVConnection).
 * **StoredProc** - The name of the stored procedure to execute for this function (not null).  See the following for details on authoring the stored procedure by function:
  * [Map Tip Stored Procedure](Map-Tip-Stored-Procedure)
