@@ -17,7 +17,7 @@ In most cases the GPV does not directly accesses database tables and views.  Ins
     <td>single result set with multiple rows</td>
   </tr>
   <tr>
-    <td><code>New at 4.1</code><br/><a href="Search-Lookup-Stored-Procedure">Search Lookup</a></td>
+    <td><code>New at 4.1</code><br/><a href="Search-List-Stored-Procedure">Search List</a></td>
     <td></td>
     <td>single result set with multiple rows</td>
   </tr>
