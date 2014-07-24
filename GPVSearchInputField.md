@@ -9,10 +9,10 @@ Each [search](GPVSearch) form in the GPV must have one or more input fields asso
 * **FieldType** - The type of input field to provide (not null).  One of:
   * _autocomplete_ - Provides a text box which shows valid values in a list as the user types.
   * _between_ - Provides two text boxes for searching a range of numeric values.
-  * _lookup_ - Provides a dropdown list of valid values.
+  * _list_ - Provides a dropdown list of valid values.
   * _numeric_ - Provides a text box for entering a numeric value.
   * _text_ - Provides a text box for entering any text value.
-* **ConnectionID** - The database connection for the stored procedure when **FieldType** is _autocomplete_ or _lookup_. If null, defaults to the configuration database. Links to [[GPVConnection]].
-* **StoredProc** - The name of the [autocomplete](Search-Autocomplete-Stored-Procedure) or [lookup](Search-Lookup-Stored-Procedure) stored procedure which handles the valid values for this input field.
+* **ConnectionID** - The database connection for the stored procedure when **FieldType** is _autocomplete_ or _list_. If null, defaults to the configuration database. Links to [[GPVConnection]].
+* **StoredProc** - The name of the [autocomplete](Search-Autocomplete-Stored-Procedure) or [list](Search-List-Stored-Procedure) stored procedure which handles the valid values for this input field.
 * **SequenceNo** - A number specifying the display order of this input field (not null). 
 * **Active** - Specifies whether this input field should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
