@@ -70,7 +70,7 @@ Code for ScanViewImage.aspx.cs:
             `//open the database and get a datareader`
             `if (dr.Read()) //yup we found our image`
             `{`
-                `//John Meyers in MIS remarked line below out to allow for on the fly conversion from TIFF to JPEG `
+                `//allow for on the fly conversion from TIFF to JPEG `
                 `//Response.ContentType = "image/tiff";`
                 
                 `const byte OLEbyte0 = 21;`
@@ -109,11 +109,11 @@ Code for ScanViewImage.aspx.cs:
 
                         `//Return the bitmap`
                         `//`
-                        `//John Meyers remarked the line below to allow for on the fly TIFF to JPEG conversion`
+                        `//to allow for on the fly TIFF to JPEG conversion`
                         `//`
                         `//Response.BinaryWrite(abytStripped);`
                         `//`
-                        `//John Meyers added the next 5 lines of code to convert TIFF byte array to a memory stream pass to a bitmap and write as a jpeg`
+                        `//convert TIFF byte array to a memory stream pass to a bitmap and write as a jpeg`
                         `MemoryStream ms = new MemoryStream(abytStripped);`
                         `Bitmap objBitmap = new Bitmap(ms);`
                         `Response.ContentType = "image/jpeg";`
