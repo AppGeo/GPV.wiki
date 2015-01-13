@@ -58,7 +58,7 @@ The [GPVQuery](GPVQuery) table controls the selection tab and the pull down on t
 
 Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [map ID](Map and Data IDs). Some map IDs will have a one-to-many relationship with data IDs. For example, let’s think about parcel data. A parcel is the object on the ground taking up area. One parcel can have one property, such as a single family house, or many properties, such as is the case with condos. So the CAMA table might use a MBL field to join to the Parcel polygon layer through the MAP_PAR_ID field. In this case MBL would be your data ID and MAP_PAR_ID would be your map ID. 
 
-'''Setup a Query'''
+***Setup a Query***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
 ** The stored procedures follow the naming convention GPVQuery_NameofyourProcedure (i.e. GPVQuery_ParcelsAll)
@@ -76,7 +76,7 @@ Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [
 ** You can also set the MaxNumberSelected and MaxAreaSelected if you have a really large dataset.
 * Edit the [[GPVMapTabLayer]] table and set the AllowTarget field for the layer you are querying on to 1 for yes.
 
-'''Setup a Data Tab'''
+***Setup a Data Tab***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
 * Write your query using the [[DataTabStoredProcedure|DataTab Stored Procedure]] as an example.
@@ -90,7 +90,7 @@ Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [
 ** StoredProcedure – the name of the stored procedure that you just set up to call this data.
 ** SequenceNo – set this to a number to configure what order you would like this tab to appear if you have more than one data tabs.
 
-'''Setup an Identify procedure'''
+***Setup an Identify procedure***
 * The easiest way to get an identify procedure jump started is to use your existing Data Tab stored procedures.
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
@@ -98,7 +98,7 @@ Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [
 
 Note: For more information on the SQL syntax look for TransactSQL references on the internet.
 
-'''Set up Proximity Tables'''
+***Set up Proximity Tables***
 * Edit [[GPVProximity]] table and enter the information for the minimum following fields.
 ** ProximityID – unique ID used to identify the proximity option.
 ** DisplayName – how you would like the proximity selection text to appear in the dropdown list.
@@ -116,10 +116,10 @@ Note: Depending on what you are querying and how large the result set it you may
 * Refresh the site using the website RefreshSite tool (www.yoursitename.com/RefreshSite.aspx?password=yourAdminPassword).
 * Open your website and test.
 
-==Configuration of Layer Functions (Identify, Map Tip, Mailing Labels, Export)==
+**Configuration of Layer Functions (Identify, Map Tip, Mailing Labels, Export)**
 The GPV offers 4 different types of interactive functionality for working with layer data which is set in the [[GPVLayerFunction]] table in the function field. There 4 different function options are: identify; maptip; mailinglabel; and export. Each stored procedure will have to be edited to conform to the specific data in the layer with which you are working. Instructions and links for setting up each function are as follows.
 
-'''Identify'''
+***Identify***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
 ** Write your query using the [[Identify Stored Procedure]] as an example. 
@@ -130,7 +130,7 @@ The GPV offers 4 different types of interactive functionality for working with l
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the layer feature with the Identify tool in the map pane.
 
-'''Map Tip'''
+***Map Tip***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
 ** Write your query using the [[Map Tip Stored Procedure]] as an example.
@@ -141,7 +141,7 @@ The GPV offers 4 different types of interactive functionality for working with l
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by hovering over the layer feature with the Identify tool in the map pane.
 
-'''Mailing Labels'''
+***Mailing Labels***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
 ** Write your query using the [[Mailing Label Stored Procedure]] as an example. You need to choose which fields you would like to appear on your mailing labels. NOTE: Be careful with parcel data and make sure that you choose the correct address field if you are working with multiple address fields (i.e. parcel address vs. owner address). 
@@ -152,7 +152,7 @@ The GPV offers 4 different types of interactive functionality for working with l
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the Mailing Labels link on the Selection Tab.
 
-'''Export'''
+***Export***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
 ** Write your query using the [[Export Stored Procedure]] as an example. You need to choose which fields you would like to appear in your spreadsheet. NOTE: It is important that you alias your fields in your stored procedure. If you don't the field names will appear as they are in your database in your spreadsheet. NOTE: Be careful with parcel data and make sure that you choose the correct address field if you are working with multiple address fields (i.e. parcel address vs. owner address).
@@ -163,7 +163,7 @@ The GPV offers 4 different types of interactive functionality for working with l
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the To SpreadSheet link on the Selection Tab.
 
-==Setup Legend Tab==
+**Setup Legend Tab**
 * Edit the [[GPVApplication]] table for your current application and enter the information for the minimum following fields.
 ** FunctionTab = make sure that legend is one of the options entered. These options are comma separated if there is more than one.
 
@@ -183,7 +183,7 @@ If you want all the layers in your base map to appear:
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the Legend Tab.
 
-==Setup Location Tab==
+**Setup Location Tab**
 *Create a separate .mxd of a locus map for the area with which you are working and set up a map service for it. This will most likely be your municipality.
 * Edit  the [[GPVMapTab]] table and enter the information for the minimum following fields.
 ** MapTabID = can be whatever you want this is for internal tabular use only
@@ -198,7 +198,7 @@ If you want all the layers in your base map to appear:
 *Test the tool by clicking on the Location Tab.
 
 
-==Setup Markup Tab==
+**Setup Markup Tab**
 Please note that there are no restrictions on allowing users access to your markup tab or adding markups to your maps. Users are allowed to add markups to whatever maps you make available for markup. If you are interested in limiting access to this tab to your employees only you will have to create two instances of the viewer one with markup for your intranet and one without markup for your internet.
 * Edit the [[GPVMarkupCategory]] table and enter the information for the minimum following fields.
 ** CategoryID = can be whatever you want this is for internal tabular use only.
