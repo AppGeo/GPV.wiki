@@ -11,7 +11,7 @@ All settings are in the &lt;appSettings&gt; section of the Web.config file excep
 ###Administration
 * **Administrative Login** - _In the &lt;authentication&gt; section, [no authentication](No-Authentication) mode only_.  You can change the administrator user name and password in the &lt;user&gt; element.
 * **AdminEmail** - The email address of the GPV administrator.  The Help page directs users to this address if they have questions regarding the configuration of the GPV.
-* **AdminOnlyShowApps** - Valid values are "yes" and "no".  If set to "yes", the administrator password must be provided as the value of _showapps_.
+* `New at 4.2` **AllowShowApps** - Valid values are "yes" and "no".  If set to "yes", the _showapps_ function will be available in the [GPV URL](URL Syntax).  Defaults to "no".
 
 ###Database
 * **DBConnection** - _In the &lt;connectionStrings&gt; section_. The ADO.NET connection string which specifies the SQL Server machine, database and user for this instance of the GPV.
@@ -19,7 +19,7 @@ All settings are in the &lt;appSettings&gt; section of the Web.config file excep
 
 ###Map
 * **FullExtent** - A comma separated list of four numbers (left, bottom, right, top) defining the full extent for the GPV.  This extent is the first zoom level and is accessible via the _Full View_ button.
-* **ZoomLevels** - The number of zoom levels to provide on the zoom bar above the map.  Increasing this number will make the zoom bar longer on the interface.  Note that each level is a 1.414x zoom (thus every two levels is a 2x zoom).
+* `Changed at 4.2` **ZoomLevels** - The number of zoom levels to provide in the zooming controls on the map.  Level 1 shows the entire world and each level is a 2x zoom in from the previous one.
 * **MapUnits** - The ground units for all of the spatial data in this GPV instance. Valid values are "feet" or "meters".   
 * **MeasureUnits** - The units that will be displayed by the measurement tools. Valid values are "feet", "meters" or "both". 
 * **ShowScaleBar** - Valid values are "yes" and "no".  If set to "yes", a one-inch scale bar, labeled in feet, will display at the lower-left corner of the map.
@@ -35,11 +35,6 @@ _Coordinate System_ - These settings control the latitude and longitude displaye
 * **ScaleFactor** - The scale factor of the projection, a real number greater than zero, Transverse Mercator only.
 * **FalseEasting** - The false easting of the coordinate system in meters.
 * **FalseNorthing** - The false northing of the coordinate system in meters.
-
-_Datum Shift_ - These settings let you shift the planar coordinate system relative to latitude and longitude so that the coordinate tool will shows correct geographic coordinates and external maps will launch properly centered.  You should be able to leave these set to 0 when _Spheroid_ is "GRS80".
-
-* **DatumShiftX** - The amount of X shift to apply in meters.
-* **DatumShiftY** - The amount of Y shift to apply in meters.
 
 ###Selection Symbology
 Color values are specified as [HTML colors](http://en.wikipedia.org/wiki/Web_color).  Opacity is specified as a real number from zero to one where zero is completely transparent and one is completely opaque.
@@ -80,10 +75,6 @@ All legend symbol swatches for all of the layers in a map service dataframe are 
 
 ###Functionality
 * **ExportFormat** - The format of spreadsheets generated from the Selection tab.  Valid values are "csv" for comma-separated value text files and "xls" for Excel 2003 files.
-* **IdentifyPopup** - Specifies whether all information shown with the identify tool should popup into a single window or multiple windows.  Valid values are "single" and "multiple".
-* **IdentifyWindowWidth** - The width of the identify popup window in pixels.
-* **IdentifyWindowHeight** - The height of the identify popup window in pixels.
-* **DataTabLinkWindowName** - The name of the browser frame to open when a link to an external page is clicked in a data tab.  If set, all links will open a single browser window.  If set to an empty string (""), each link will open a new browser window.
 * **PreserveOnActionChange** - Either "target" or "selection".  Defaults to "selection" if not present in the Web.config.  Use "target" if you want the currently selected target features to be preserved when the action is changes (how it worked prior to version 4.0).  Use "selection" if you want the target features to become selection features (and vice-versa) when you change the action.
 
 
@@ -95,3 +86,7 @@ All legend symbol swatches for all of the layers in a map service dataframe are 
 * **MarkupTimeout** - The time, in days, that markup group will remain in the markups list since it was last viewed or edited.  Markup groups that are not accessed for this many days are no longer accessible in the GPV but remain in the database.
 * **ServerImageCacheTimeout** - The time, in seconds, for the GPV to cache images acquired from ArcGIS Server and ArcIMS.  Cached images are used on map refreshes when the map tab and extent has not changed.  Increasing this value improves the performance of the GPV on the browser at the expense of requiring more memory on the server.  Reasonable values are between 30 and 180 seconds.  Setting this to zero will force the GPV to get its image from the map server every time the map refreshes.
 * **BrowserImageCacheTimeout** - The time, in seconds, for the GPV to cache images destined for display on the browser.  The GPV copies images from the map server cache, potentially highlights selected features on these images, and places these in the browser cache for the client-side code to access.  Reasonable values are between 10 and 60 seconds.  Setting this to less than 10 seconds could potentially cause the map not to update properly.  Do not set this value to zero.
+
+* `Removed at 4.2` **AdminOnlyShowApps** - The _showapps_ function in the GPV URL can now be enabled or disabled with **AllowShowApps**.  The GPV administrator can always see the list of available applications with Admin/Applications.aspx.
+* `Removed at 4.2` **DatumShiftX**, **DatumShiftY** - Datum shifting is not longer supported.
+* `Removed at 4.2` **IdentifyPopup**, **IdentifyWindowWidth**, **IdentifyWindowHeight**, **DataTabLinkWindowName** - Identify is now integrated with the main user interface.
