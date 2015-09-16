@@ -3,6 +3,7 @@ The General Purpose Viewer is an ASP.NET web application that integrates web map
 
 * [Milestone Events](Milestone Events)
 * [[New at version 4.1]]
+* [[New at version 4.2]]
 
 ###Installation
 * [Prerequisites](Installation Prerequisites)
