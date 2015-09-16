@@ -1,7 +1,7 @@
 ###Application Development
 These utilities are meant for web developers and should not be revealed to users.
 
-* **showapps** – Given alone, shows the list of available applications.  If this capability has been limited to the administrator, the admin password must be provided as the value of this parameter.
+* `Changed at 4.2` **showapps** – Given alone, shows the list of available applications.  Must be enabled with the **AllowShowApps** setting in the [Web.config](Web.config Settings) file.
 * **keepurl** – Given any value (1 or "true" would be sufficient), will retain the URL that started the GPV in the address bar.
 
 ###Map
@@ -28,7 +28,7 @@ These utilities are meant for web developers and should not be revealed to users
 * **datatab** – The ID of the data tab to activate.  If not specified, this defaults to the first data tab.
 * **markupcategory** - The ID of the markup category to activate on the markup tab.  If not specified, defaults to the first available markup category.
 * **markupgroup** - The ID of the markup group zoom to and display on the map.  The _markupcategory_ above must be provided and this markup group must belong to that markup category.
-* **tool** - The map tool to activate, one of: "zoomin", "pan", "identify", "coordinates", "measurearea", "measureline", "select", "drawpoint", "drawline", "drawpolygon", "drawcircle", "drawtext" or "deletemarkup".  If not specified, this  defaults to "select".  If the function tab containing the tool is not active, this defaults to "zoomin".
+* `Changed at 4.2` **tool** - The map tool to activate, one of: "pan", "identify", "select", "drawpoint", "drawline", "drawpolygon", "drawcircle", "drawtext", "drawcoordinates", "drawlength", "drawarea", "deletemarkup", "colorpicker" or "paintbucket".  If not specified or if the specified tool is disabled, this defaults to "pan".
 
 ###Zones and Levels
 * **zone** - The ID of the zone which specifies the initial extent of the map.  If specified, _extent_, _centerx_, _centery_, _centerlat_, _centerlon_ must not be specified.
@@ -40,12 +40,12 @@ These utilities are meant for web developers and should not be revealed to users
 * **centerx, centery** – The center coordinates of the initial map extent when using zoomlevel specified in map units.  If specified, _zone_, _centerlat_, _centerlon_ and _scaleby_ must not be specified.
 * **centerlat, centerlon** – The center coordinates of the initial map extent when using zoomlevel specified as a latitutde and longitude in decimal degrees.  If specified, _zone_, _centerx_, _centery_ and _scaleby_ must not be specified.
 * **scaleby** – The scale factor to apply to the extent of the zone or all target and selection features as the initial extent of the map.  A value of 1 fits the extent exactly to the zone or features.  Can be any real number greater than zero, but is usually set between 1 and 2.  If specified, _extent_, _zoomlevel_, _centerx_, _centery_, _centerlat_, _centerlon_ and _mapscale_ must not be specified.
-* **mapscale** - The initial scale of the map, a distance in ground units relative to one inch on the screen or printed page.  If specified, _extent_, _zoomlevel_ and _scaleby_ must not be specified.  Can be any real number greater than zero.
-* **markcenter** - Given any value (1 or "true" would be sufficient), will draw the coordinates at the center of the map.  This is equivalent to clicking at the center of the map with the Coordinates tool.
+* **markcenter** - Given any value (1 or "true" would be sufficient), will draw the coordinates at the center of the map.
 
 ###Printing
 * **printtemplate** – The ID of the printable map template to use.  This forces the GPV to display the printable map directly without first showing the user interface.
 * **printtitle** – The title to place on the printable map.  Only used with _printtemplate_.
+* `Changed at 4.2` **mapscale** - The scale of the map, a distance in ground units relative to one inch on the printed page.  If specified, _extent_, _zoomlevel_ and _scaleby_ must not be specified.  Can be any real number greater than zero.  At version 4.2 this parameter only works for printing.
 
 ###Mobile Viewer
 The mobile viewer (MobileViewer.aspx) only accepts a subset of the desktop viewer (Viewer.aspx) parameters: application, maptab and extent. See above for a use description of these parameters.
