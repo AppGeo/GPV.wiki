@@ -74,6 +74,7 @@ All legend symbol swatches for all of the layers in a map service dataframe are 
 * **LegendExpanded** - Valid value are "yes" and "no".  If set to "yes", all legends are fully expanded when they first displayed.  If set to "no", all legends are collapsed when first displayed showing only major groups and top-level layer names. 
 
 ###Functionality
+* `New at 4.2` **DefaultApplication** - The [application](GPVApplication) to start if none is specified in the [GPV URL](URL Syntax).
 * **ExportFormat** - The format of spreadsheets generated from the Selection tab.  Valid values are "csv" for comma-separated value text files and "xls" for Excel 2003 files.
 * **PreserveOnActionChange** - Either "target" or "selection".  Defaults to "selection" if not present in the Web.config.  Use "target" if you want the currently selected target features to be preserved when the action is changes (how it worked prior to version 4.0).  Use "selection" if you want the target features to become selection features (and vice-versa) when you change the action.
 
