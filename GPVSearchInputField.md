@@ -1,5 +1,3 @@
-`New at 4.1`
-
 Each [search](GPVSearch) form in the GPV must have one or more input fields associated with it.  Each of these appear as a descriptive text label followed by a text box or dropdown list.  Any number of input fields can be specified for a search.  The GPV will provide a scroll if there are more than can fit in the panel.
 
 * **FieldID** - The unique identifier for this input field (not null).
