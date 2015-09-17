@@ -7,17 +7,17 @@ In most cases the GPV does not directly accesses database tables and views.  Ins
     <td><b>Output</b></td>
   </tr>
   <tr>
-    <td><code>New at 4.1</code><br/><a href="Search-Stored-Procedure">Search</a></td>
+    <td><a href="Search-Stored-Procedure">Search</a></td>
     <td></td>
     <td>single result set with one row</td>
   </tr>
   <tr>
-    <td><code>New at 4.1</code><br/><a href="Search-Autocomplete-Stored-Procedure">Search Autocomplete</a></td>
+    <td><a href="Search-Autocomplete-Stored-Procedure">Search Autocomplete</a></td>
     <td>text</td>
     <td>single result set with multiple rows</td>
   </tr>
   <tr>
-    <td><code>New at 4.1</code><br/><a href="Search-List-Stored-Procedure">Search List</a></td>
+    <td><a href="Search-List-Stored-Procedure">Search List</a></td>
     <td></td>
     <td>single result set with multiple rows</td>
   </tr>
