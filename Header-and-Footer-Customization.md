@@ -7,7 +7,7 @@ At the top level of the GPV code file structure, there is a file called header.a
 You can add your own HTML to include a logo or links to other web pages, such as the Falmouth search page, shown here:
 
 ```
-<div>
+<div class="header">
   <table id="headerContent" cellpadding="0" cellspacing="0">
     <tr>
       <td align="left">
@@ -22,4 +22,22 @@ You can add your own HTML to include a logo or links to other web pages, such as
     window.name = "GPV";
   </script>
 </div>
+```
+
+Add the following style at the bottom of your customize.css stylesheet
+
+```
+.header {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  right: 80px;
+}
+```
+
+Optionally, you can add your image url directly to class by adding the css background property to the first line of your header class. Update the url value with the file name of your header image stored in the Images/Custom folder:
+
+```
+  background: #fff url('../Images/Custom/<<FileName.png>>') no-repeat 0% 0%;
 ```
