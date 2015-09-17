@@ -53,7 +53,7 @@ The ''application'' protocol supports the following [URL parameters](URL-Syntax)
 * activedataid
 * query
 * datatab
-* `New at 4.1` scaleby
+* scaleby
 
 
 **Example**
