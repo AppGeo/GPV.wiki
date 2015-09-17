@@ -1,5 +1,3 @@
-`New at 4.1`
-
 This stored procedure returns an unfinished SQL SELECT statement for performing a search.  Unlike all other stored procedures in the GPV, this one does not access the tables and views in your database.  Instead the GPV modifies the SELECT statement it returns with the criteria and user-supplied values from the search form.  That modified SELECT statement is then executed by the GPV to perform the search.
 
 This procedure is configured in the **StoredProc** column of [[GPVSearch]].
