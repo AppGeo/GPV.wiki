@@ -1,5 +1,3 @@
-`New at 4.1`
-
 This stored procedure provides valid values for a dropdown list in a search form.  It is configured in the **StoredProc** column of [[GPVSearchInputField]] when **FieldType** is set to _list_.
 
 ###Input
