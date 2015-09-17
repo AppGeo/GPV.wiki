@@ -1,5 +1,6 @@
 See the following pages for changes at version 4.2.
 
+* [[GPVApplication]]
 * [[Web.config Settings]]
 * [[URL Syntax]]
 
