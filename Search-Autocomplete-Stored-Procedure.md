@@ -1,5 +1,3 @@
-`New at 4.1`
-
 This stored procedure provides valid values for a search input field based on partial text entered by the user.  It is configured in the **StoredProc** column of [[GPVSearchInputField]] when **FieldType** is set to _autocomplete_.
 
 ###Input
