@@ -71,4 +71,7 @@
 * 5/10/14: Emerald Necklace Conservancy Boston Park System map viewer goes into production
 * 5/28/14: Town of Weymouth complete GPV rebuild of internal & external sites goes into production
 * 6/18/14: GPV goes open source
-* 6/18/14: Discussion forum launched 
+* 6/18/14: Discussion forum launched (At the 2014 user group meeting it was decided to close the forum).
+
+**2015 GPV UI Makeover
+* 9/18/15: Version 4.2 released with Leaflet map control and Material Design UI
