@@ -10,5 +10,8 @@ Each layer in the GPV can have one or more search forms associated with it.  The
 
 Here is an example of entries in the Search configuration table and an example of a search stored procedure.  These are for the [host.appgeo.com/encmaster](host.appgeo.com/encmaster) web site.
 
+Search Table
 
-
+**SearchID          LayerID            DisplayName         ConnectionID  StoredProc                   SequenceNo Active**
+Assessment_areas    AssessmentArea     Assessment Area     NULL	         GPVSearch_AssessmentAreas    2          1
+Bartlett_inventory  Bartlett_inventory 2013 Tree Inventory NULL          GPVSearch_Bartlett_inventory 1          1
