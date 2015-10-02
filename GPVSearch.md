@@ -32,7 +32,7 @@ Here is an example of entries in the Search configuration table and an example o
 
 **Search Input Field Stored Procedure**
 
-`ALTER procedure [dbo].[GPVSearch_Bartlett_Inventory_Species]`
+`ALTER procedure [dbo].[GPVSearch_Bartlett_Inventory_Species]`<BR />
 `@intext nvarchar(50)`
 `as`
 `   select distinct Common_Nam `
