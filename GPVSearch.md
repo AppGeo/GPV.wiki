@@ -40,7 +40,7 @@ Here is an example of entries in the Search configuration table and an example o
 
 **Search Stored Procedure**
 
-Note that the second select statement is a literal enclosed in quotes.  This will be passed to the GPV, which will replace the {0} with the where clause generated based on the user's entries to the search input fields.
+Note that the second select statement is a literal enclosed in quotes.  This will be passed to the GPV, which will replace the {0} with the where clause generated based on the user's entries in the search input fields.
 
 >`ALTER procedure [dbo].[GPVSearch_Bartlett_Inventory]`<BR />
 >`as`<BR />
