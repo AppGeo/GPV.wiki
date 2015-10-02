@@ -11,10 +11,18 @@ Each layer in the GPV can have one or more search forms associated with it.  The
 Here is an example of entries in the Search configuration table and an example of a search stored procedure.  These are for the [host.appgeo.com/encmaster](host.appgeo.com/encmaster) web site.
 
 **Search Table**
-
-
-
 |SearchID	|LayerID	|DisplayName	|ConnectionID	|StoredProc	|SequenceNo	|Active|
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 |Assessment_areas	|AssessmentArea	|Assessment Area	|NULL	|GPVSearch_AssessmentAreas	|2	|1|
 |Bartlett_inventory	|Bartlett_inventory	|2013 Tree Inventory	|NULL	|GPVSearch_Bartlett_inventory	|1	|1|
+
+**Search Input Field Table**
+|FieldID	|SearchID	|DisplayName	|ColumnName	|FieldType	|ConnectionID	|StoredProc	|SequenceNo	|Active|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|Assessment_Areas	|Assessment_areas	|Assessment Area ID	|a.AAID	|list	|NULL	|GPVSearch_AssessmentAreas_AAID	|1	|1|
+|Condition	Bartlett_inventory	|Condition	|Condition_	|list	|NULL	|GPVSearch_Bartlett_Inventory_Condition	|4	|1|
+|DBH_1	|Bartlett_inventory	|DBH Range	|DBH_1	|numberrange	|NULL	|NULL	|3	|1|
+|ParkName	|Bartlett_inventory	|Park Name	|p.ParkName	|list	|NULL	|GPVSearch_Bartlett_Inventory_ParkName	|5	|1|
+|Priority	|Bartlett_inventory	|Care Priority 1-12	|Tree_Care_	|numberrange	|NULL	|NULL	|6	|1|
+|Species	|Bartlett_inventory	|Species	|Common_Nam	|autocomplete	|NULL	|GPVSearch_Bartlett_Inventory_Species	|2	|1|
+|Treeid	|Bartlett_inventory	|Tree ID	|t.TreeId	|number	|NULL	|NULL	|1	|1|
