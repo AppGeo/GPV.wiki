@@ -39,14 +39,15 @@ Here is an example of entries in the Search configuration table and an example o
 >>`where Common_Nam like @intext + '%' order by Common_Nam`<BR />
 
 **Search Stored Procedure**
+
 Note that the second select statement is a literal enclosed in quotes.  This will be passed to the GPV, which will replace the {0} with the where clause generated based on the user's entries to the search input fields.
 
 >`ALTER procedure [dbo].[GPVSearch_Bartlett_Inventory]`<BR />
 >`as`<BR />
 >`select` 
 >>`'SELECT t.treeid as MapID, t.treeid as DataId, treeid as [Tree ID],`<BR />
->>`DBH_1 as [DBH], rtrim(condition_) as [Condition], rtrim(tree_care_) as [Priority],`<BR />
->>`rtrim(Common_Nam) as [Common Name]`<BR />
+>>`DBH_1 as [DBH], rtrim(condition_) as [Condition], 
+>>`rtrim(tree_care_) as [Priority], rtrim(Common_Nam) as [Common Name]`<BR />
 >>`from Bartlett_inventory t, Park_Boundaries p`<BR />
 >>`WHERE {0} and t.shape.STIntersects(p.shape) = 1`<BR />
 >>`order by Common_Nam, DBH_1 desc'`<BR />
