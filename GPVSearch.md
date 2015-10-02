@@ -17,6 +17,7 @@ Here is an example of entries in the Search configuration table and an example o
 |Assessment_areas	|AssessmentArea	|Assessment Area	|NULL	|GPVSearch_AssessmentAreas	|2	|1|
 |Bartlett_inventory	|Bartlett_inventory	|2013 Tree Inventory	|NULL	|GPVSearch_Bartlett_inventory	|1	|1|
 
+
 **Search Input Field Table**
 
 |FieldID	|SearchID	|DisplayName	|ColumnName	|FieldType	|ConnectionID	|StoredProc	|SequenceNo	|Active|
@@ -28,3 +29,13 @@ Here is an example of entries in the Search configuration table and an example o
 |Priority	|Bartlett_inventory	|Care Priority 1-12	|Tree_Care_	|numberrange	|NULL	|NULL	|6	|1|
 |Species	|Bartlett_inventory	|Species	|Common_Nam	|autocomplete	|NULL	|GPVSearch_Bartlett_Inventory_Species	|2	|1|
 |Treeid	|Bartlett_inventory	|Tree ID	|t.TreeId	|number	|NULL	|NULL	|1	|1|
+
+**Search Input Field Stored Procedure**
+
+`ALTER procedure [dbo].[GPVSearch_Bartlett_Inventory_Species]`
+   `@intext nvarchar(50)`
+`as`
+`select distinct Common_Nam `
+   `from Bartlett_inventory`
+   `Where Common_Nam like @intext + '%'`
+   `order by Common_Nam`
