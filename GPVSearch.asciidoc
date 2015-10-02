@@ -35,8 +35,10 @@ Here is an example of entries in the Search configuration table and an example o
 `ALTER procedure [dbo].[GPVSearch_Bartlett_Inventory_Species]`
 `@intext nvarchar(50)`
 `as`
-&nbsp;&nbsp;&nbsp;`select distinct Common_Nam '
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`from Bartlett_inventory`
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Where Common_Nam like @intext + '%'`
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`order by Common_Nam`
+`   select distinct Common_Nam `
+`          from Bartlett_inventory`
+`   Where Common_Nam like @intext + '%'`
+`         order by Common_Nam`
+
+
 
