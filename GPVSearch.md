@@ -7,3 +7,8 @@ Each layer in the GPV can have one or more search forms associated with it.  The
 * **StoredProc** - The name of the [stored procedure](Search-Stored-Procedure) which provides the text of the SQL SELECT statement for this search (not null).  The GPV inserts a WHERE clause into this statement when performing the search.
 * **SequenceNo** - A number specifying the display order of this search (not null). 
 * **Active** - Specifies whether this search should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
+
+Here is an example of entries in the Search configuration table and an example of a search stored procedure.  These are for the host.appgeo.com/encmaster web site.
+
+
+
