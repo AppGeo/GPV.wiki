@@ -43,7 +43,7 @@ Here is an example of entries in the Search configuration table and an example o
 >`ALTER procedure [dbo].[GPVSearch_Bartlett_Inventory]`<BR />
 >`as`<BR />
 >`select` 
->>`SELECT t.treeid as MapID, t.treeid as DataId, treeid as [Tree ID],`<BR />
+>>`'SELECT t.treeid as MapID, t.treeid as DataId, treeid as [Tree ID],`<BR />
 >>`DBH_1 as [DBH], rtrim(condition_) as [Condition], rtrim(tree_care_) as [Priority],`<BR />
 >>`rtrim(Common_Nam) as [Common Name]`<BR />
 >>`from Bartlett_inventory t, Park_Boundaries p`<BR />
