@@ -46,7 +46,7 @@ Note that the second select statement is a literal enclosed in quotes.  This wil
 >`as`<BR />
 >`select` 
 >>`'SELECT t.treeid as MapID, t.treeid as DataId, treeid as [Tree ID],`<BR />
->>`DBH_1 as [DBH], rtrim(condition_) as [Condition], 
+>>`DBH_1 as [DBH], rtrim(condition_) as [Condition],`<BR />
 >>`rtrim(tree_care_) as [Priority], rtrim(Common_Nam) as [Common Name]`<BR />
 >>`from Bartlett_inventory t, Park_Boundaries p`<BR />
 >>`WHERE {0} and t.shape.STIntersects(p.shape) = 1`<BR />
