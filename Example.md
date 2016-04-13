@@ -1,0 +1,13 @@
+Here is a quick list of steps to setup zones so they can be accessed by the location functions panel in the GPV.
+
+1. Choose the layer (e.g. town) that will have the geospatial shapes that will be used for the zones. Identify which column in the feature class will contains the lookup values that will be shown in the location panel (e.g. townname).  Add that column name to the GPVLayer.ZoneField for that layer.
+
+IMAGE GPVLayer.ZoneField
+
+2. Create an entry in GPVZoneLevel.ZoneLevelID (e.g. townZL) that will reference the zones.
+
+IMAGE GPVLayerLevel.ZoneLevelID
+
+3. Populate the GPVZone table with an entry for each value to be shown in the location panel. Make sure that the GPVZone.ZoneID is a value (e.g. ADDISON) for the GPVLayer.ZoneField identified above in Step 1
+
+IMAGE GPVZone.ZoneLevelID
