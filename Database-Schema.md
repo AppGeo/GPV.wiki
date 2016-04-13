@@ -16,7 +16,7 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 * [[GPVSearch]] - defines search forms associated with layers.
 * [[GPVSearchInputField]] - specifies individual search input fields for each search form.
 
-**Zones and Levels**      [[Zones Example]]
+**Zones and Levels      **      [[Example]]
 * [[GPVLevel]] - lists the levels available in an application.
 * [[GPVZone]] - lists the zones available in an application.
 * [[GPVZoneLevel]] - specifies common properties for a set of zones and levels.
