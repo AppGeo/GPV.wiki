@@ -214,6 +214,11 @@ Please note that there are no restrictions on allowing users access to your mark
 *To access the data input by the Markup tab replace the CheckConfiguration in the URL with DownloadMarkup to extract markup information. 
 NOTE: Markup Tab information is stored in a few different GPV tables. For more information on these tables see the Data Tables section of the [[Database Schema]] page.
 
+
+**Setting Up Zones**
+
+* [[Setting Up Zones|Setting Up Zones]]
+
 * [[SecuringTheGPV|Securing the GPV]]
 * [[ManagingLayers|Managing Layers]]
-* [[ZonesAndLevels|Zones and Levels]]
+* [[Levels|Levels]]
