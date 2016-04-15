@@ -12,6 +12,6 @@ Step 2. Create an entry in GPVZoneLevel.ZoneLevelID (e.g. townZL) that will refe
 
 Step 3. Populate the GPVZone table with an entry for each value to be shown in the location panel. Make sure that the GPVZone.ZoneID is a value (e.g. ADDISON) for the GPVLayer.ZoneField identified above in Step 1:
 
-![GPVLayer.ZoneField](https://github.com/AppGeo/GPV/blob/master/WikiImages/GPVZoneLevel.JPG)
+![GPVZone.ZoneID](https://github.com/AppGeo/GPV/blob/master/WikiImages/GPVZone.ZoneID.png)
 
 Step 4. The last step is to link the new ZoneLevel to the application by entering the GPVZoneLevel.ZoneLevelID to the GPVApplication.ZoneLevelID column.
