@@ -21,7 +21,7 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 * [[GPVZone]] - lists the zones available in an application.
 * [[GPVZoneLevel]] - specifies common properties for a set of zones and levels.
 * [[GPVZoneLevelCombo]] - lists the valid combinations of zones and levels.
-* [[Example]]
+* [[Zone Level Example]]
 
 **Printable Map**
 * [[GPVApplicationPrintTemplate]] - links printable maps to applications.
