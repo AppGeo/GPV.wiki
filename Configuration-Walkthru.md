@@ -62,7 +62,7 @@ Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
 ** The stored procedures follow the naming convention GPVQuery_NameofyourProcedure (i.e. GPVQuery_ParcelsAll)
-* Write your query using the [[QueryStoredProcedure|Query Stored Procedure]] as an example.
+* Write your query using the [[Query Stored Procedure|Query Stored Procedure]] as an example.
 * Create the stored procedure.
 * Test the stored procedure by running the procedure with a value.
 * Edit the [[GPVDataTab]] table and enter the information for the minimum following fields.
