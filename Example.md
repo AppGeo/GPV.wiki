@@ -14,4 +14,6 @@ Step 3. Populate the GPVZone table with an entry for each value to be shown in t
 
 ![GPVZone.ZoneID](https://github.com/AppGeo/GPV/blob/master/WikiImages/GPVZone.ZoneID.png)
 
-Step 4. The last step is to link the new ZoneLevel to the application by entering the GPVZoneLevel.ZoneLevelID to the GPVApplication.ZoneLevelID column.
+Step 4. The last step is to link the new ZoneLevel to the application by entering the ZoneLevelID to the GPVApplication.ZoneLevelID column:
+
+![GPVApplication.ZoneLevelID](https://github.com/AppGeo/GPV/blob/master/WikiImages/GPVApplication.ZoneID.png)
