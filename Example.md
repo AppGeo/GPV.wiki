@@ -4,7 +4,7 @@ Here is a quick list of steps to setup zones so they can be accessed by the loca
 
 Step 1.  Choose the layer (e.g. town) that will have the geospatial shapes that will be used for the zones. Identify which column in the feature class will contains the lookup values that will be shown in the location panel (e.g. townname).  Add that column name to the GPVLayer.ZoneField for that layer:
 
-![GPVLayer.ZoneField](https://github.com/AppGeo/GPV/blob/master/WikiImages/gpvLayer.ZoneField.JPG)
+![GPVLayer.ZoneField](https://github.com/AppGeo/GPV/blob/master/WikiImages/GPVLayer.ZoneField.png)
 
 Step 2. Create an entry in GPVZoneLevel.ZoneLevelID (e.g. townZL) that will reference the zones:
 
