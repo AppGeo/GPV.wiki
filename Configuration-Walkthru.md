@@ -79,7 +79,7 @@ Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [
 ***Setup a Data Tab***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
-* Write your query using the [[DataTabStoredProcedure|DataTab Stored Procedure]] as an example.
+* Write your query using the [[Data Tab Stored Procedure|DataTab Stored Procedure]] as an example.
 * Create the stored procedure.
 * Test the stored procedure by running the procedure with a value.
 * Edit the [[GPVDataTab]] table and enter the information for the minimum following fields.
