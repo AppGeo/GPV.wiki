@@ -8,7 +8,7 @@ Step 1.  Choose the layer (e.g. town) that will have the geospatial shapes that 
 
 Step 2. Create an entry in GPVZoneLevel.ZoneLevelID (e.g. townZL) that will reference the zones:
 
-![GPVLayerLevel.ZoneLevelID](https://github.com/AppGeo/GPV/blob/master/WikiImages/GPVZone.ZoneLevelID.JPG)
+![GPVZoneLevel.ZoneLevelID](https://github.com/AppGeo/GPV/blob/master/WikiImages/GPVZoneLevel.ZoneLevelID.png)
 
 Step 3. Populate the GPVZone table with an entry for each value to be shown in the location panel. Make sure that the GPVZone.ZoneID is a value (e.g. ADDISON) for the GPVLayer.ZoneField identified above in Step 1:
 
