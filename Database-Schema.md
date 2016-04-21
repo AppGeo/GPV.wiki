@@ -11,10 +11,14 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 * [[GPVLayerProximity]] - links named search distances to layers.
 * [[GPVMapTab]] - associates ArcGIS Server map services with map tabs.
 * [[GPVMapTabLayer]] - links layers to map tabs.
+* `New at 5.0` [[GPVMapTabTileGroup]] - links tile groups to map tabs.
 * [[GPVProximity]] - defines named search distances.
 * [[GPVQuery]] - defines the queries associated with layers.
 * [[GPVSearch]] - defines search forms associated with layers.
 * [[GPVSearchInputField]] - specifies individual search input fields for each search form.
+* `New at 5.0` [[GPVSetting]] - individual settings for this instance of the GPV (formerly in the [Web.config](Web.config-Settings)).
+* `New at 5.0` [[GPVTileGroup]] - defines a set of tiled image layers that can be turned on and off as a group.
+* `New at 5.0` [[GPVTileLayer]] - specifies the characteristics of tiled image layers.
 
 **Zones and Levels**
 * [[GPVLevel]] - lists the levels available in an application.
@@ -28,8 +32,8 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 * [[GPVPrintTemplateContent]] - defines the elements (text, boxes, maps) on printable maps.
 
 **Markup**
-* [GPVApplicationMarkupCategory](GPVApplicationMarkupCategory) - links markup categories to applications.
-* [GPVMarkupCategory](GPVMarkupCategory) - lists all of the categories of map markup.
+* [[GPVApplicationMarkupCategory]] - links markup categories to applications.
+* [[GPVMarkupCategory]] - lists all of the categories of map markup.
 
 **Miscellaneous**
 * [[GPVExternalMap]] - defines external web-based map viewers that can be launched from the GPV.
