@@ -38,12 +38,14 @@ These utilities are meant for web developers and should not be revealed to users
 * **level** - The ID of the initial level to display.  If not specified, this will be set to the DefaultLevel specified for the application.  If the DefaultLevel is null, the first level will be displayed if available.
 
 ###Zooming
-* **extent** - The initial extent for the map specified as four comma-separated numbers: minimum X, minimum Y, maximum X, maximum Y.  If specified, _zone_, _zoomlevel_, _scaleby_ and _mapscale_ must not be specified. (Available for use with **MobileViewer**.aspx)
+* **extent** - The initial extent for the map specified as four comma-separated numbers: minimum X, minimum Y, maximum X, maximum Y in the measurement projection's units.  If specified, _zone_, _zoomlevel_, _scaleby_ and _mapscale_ must not be specified. (Available for use with **MobileViewer**.aspx)
 * **zoomlevel** – The initial zoom level for the map, where 1 is equivalent to the full extent and each whole number greater is a 2x zoom in.  If specified, _extent_, _scaleby_ and _mapscale_ must not be specified.  Can be any real number greater than zero.
-* **centerx, centery** – The center coordinates of the initial map extent when using zoomlevel specified in map units.  If specified, _zone_, _centerlat_, _centerlon_ and _scaleby_ must not be specified.
+* **centerx, centery** – The center coordinates of the initial map extent when using zoomlevel specified in the measurement projection's units.  If specified, _zone_, _centerlat_, _centerlon_ and _scaleby_ must not be specified.
 * **centerlat, centerlon** – The center coordinates of the initial map extent when using zoomlevel specified as a latitutde and longitude in decimal degrees.  If specified, _zone_, _centerx_, _centery_ and _scaleby_ must not be specified.
 * **scaleby** – The scale factor to apply to the extent of the zone or all target and selection features as the initial extent of the map.  A value of 1 fits the extent exactly to the zone or features.  Can be any real number greater than zero, but is usually set between 1 and 2.  If specified, _extent_, _zoomlevel_, _centerx_, _centery_, _centerlat_, _centerlon_ and _mapscale_ must not be specified.
 * **markcenter** - Given any value (1 or "true" would be sufficient), will draw the coordinates at the center of the map.
+
+See [[GPVSetting]] for details on the **MeasureProjection** setting.
 
 ###Printing
 * **printtemplate** – The ID of the printable map template to use.  This forces the GPV to display the printable map directly without first showing the user interface.
