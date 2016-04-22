@@ -11,8 +11,6 @@ You do not need to specify which map server technology you are using.  The GPV w
 * **UserName** - The name of the user on the map server or domain that has permission to access this map service.  If a domain user, prefix the user name with the domain and a backslash (\\).  Leave null when accessing an unsecured map service.
 * **Password** - The password of the user on the map server or domain that has permission to access this map service.  Leave null when accessing an unsecured map service.
 * **InteractiveLegend** - Specifies whether an interactive legend with check boxes to control layer drawing should be enabled, 1 for yes and 0 for no. If null, defaults to 0 (no).
-* **BaseMapID** - Links the set of layers containing this base map ID as a group to this map tab  without having to individually link each one via [GPVMapTabLayer](GPVMapTabLayer).  The base map layers are for display only and provide no other layer-based functionality.
-* **ShowBaseMapInLegend** - Specifies whether the layers for the base map defined in the previous column should be displayed in the legend, 1 for yes and 0 for no. If null, defaults to 0 (no).
 * **Active** - Specifies whether this map tab should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
 
 ###Alternative ArcGIS for Server Paths
@@ -20,3 +18,6 @@ If your ArcGIS for Server SOAP services are not running on the standard path (ht
 
 ###Deactivation
 Deactivating a map tab will automatically deactivate any [map layers](GPVLayer) and [tile layers](GPVTileGroup) that are solely dependent upon it.
+
+##Changes
+* `Removed at 5.0` **BaseMapID**, **ShowBaseMapInLegend** - The previous base mapping capabilities have been replaced with support for tiled image layers.
