@@ -19,4 +19,4 @@ You do not need to specify which map server technology you are using.  The GPV w
 If your ArcGIS for Server SOAP services are not running on the standard path (http://_servername_/arcgis/services) then specify the entire path to the SOAP services in the **MapHost** column, e.g. http://_servername_/MyArcGIS/services.
 
 ###Deactivation
-Deactivating a map tab will automatically deactivate any [layers](GPVLayer) that are solely dependent upon it.
+Deactivating a map tab will automatically deactivate any [map layers](GPVLayer) and [tile layers](GPVTileGroup) that are solely dependent upon it.
