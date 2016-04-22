@@ -1,0 +1,28 @@
+The GPVTileLayer specifies the characteristics of a single tiled image layer.
+
+###Columns
+* **TileLayerID** - The unique ID of this tile layer in the GPV (not null).
+* **TileGroupID** - The ID of the tile group containing this tile layer (not null).  Links to [[GPVTileGroup]].
+* **URL** - A template of the URL for fetching tiles containing substitution characters (see below) for level, row and column (not null).
+* **Attribution** - A brief notice that appears at the bottom of the map when this tile layer is displayed.  Can contain HTML to provide an external link.
+* **Overlay** - Specifies whether this tile layer should draw over the graphics from the dynamic map service, 1 to draw over and 0 to draw under.  If null, defaults to 0 (under).  Use this to draw tile layers containing text, point symbols or semi-transparent polygon overlays.
+* **SequenceNo** - A number specifying the display order of this tile layer in it's tile group (not null).  Note that overlay tile layer always draw on top of all underlay tile layers and dynamic map layers.
+* **Active** - Specifies whether this tile layer will be available for use, 1 for yes and 0 for no. If null, defaults to 0 (no).
+
+###URL Substitutions
+The GPV will substitute particular character strings in the URL with data appropriate for the current tile.  For example this URL configured for CartoDB's gray-scale map:
+
+ `http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png`
+
+will be converted to a URL like this for tile fetching:
+
+ `http://c.basemaps.cartocdn.com/light_all/12/1238/1515.png`
+
+The following substitution strings are supported:
+
+* {z} - zoom level number
+* {y} - tile row number
+* {x} - tile column number
+* {s} - subdomain, ''a'', ''b'', or ''c'' on a rotating basis.  Improves performance if available.  Not all tiled image services support this.
+
+These substitutions are defined by the [TileLayer](http://leafletjs.com/reference.html#tilelayer) object in Leaflet.  Only the standard Web Mercator-based tiling scheme is supported.
