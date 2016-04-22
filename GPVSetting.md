@@ -14,7 +14,7 @@ The GPVSetting table contains instance-level settings for the GPV.  Prior to ver
 * **DefaultApplication** - The [application](GPVApplication) to start if none is specified in the [GPV URL](URL Syntax).
 
 ###Map
-* **FullExtent** - A comma separated list of four numbers (left, bottom, right, top) defining the full extent for the GPV in MeasureProjection coordinates (see below).  This extent is the first zoom level and is accessible via the _Full View_ button.
+* **FullExtent** - A comma separated list of four numbers (left, bottom, right, top) defining the full extent for the GPV in MeasureProjection coordinates (see below).  This extent sets the initial zoom level and is accessible via the _Full View_ button.
 * **ZoomLevels** - The number of zoom levels to provide in the zooming controls on the map.  Level 1 shows the entire world and each level is a 2x zoom in from the previous one.
 * **ShowScaleBar** - Valid values are "yes" and "no".  If set to "yes", a one-inch scale bar, labeled in feet, will display at the lower-left corner of the map.
 * `New at 5.0` **MapProjection** - A Proj4 string specifying the projection of map services accessed by this GPV instance.
