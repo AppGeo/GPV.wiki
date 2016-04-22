@@ -3,11 +3,11 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 
 **Core**
 * `New at 5.0` [[GPVSetting]] - individual settings for this instance of the GPV (formerly in the [Web.config](Web.config-Settings)).
-* [[GPVApplication]] - lists all of the applications provided by this instance of the GPV.
+* `Changed at 5.0` [[GPVApplication]] - lists all of the applications provided by this instance of the GPV.
 * [[GPVApplicationMapTab]] - links map tabs to applications.
-* [[GPVMapTab]] - associates ArcGIS Server map services with map tabs.
+* `Changed at 5.0` [[GPVMapTab]] - associates ArcGIS Server map services with map tabs.
 * [[GPVMapTabLayer]] - links layers to map tabs.
-* [[GPVLayer]] - specifies the characteristics of map service layers in the GPV.
+* `Changed at 5.0` [[GPVLayer]] - specifies the characteristics of map service layers in the GPV.
 * `New at 5.0` [[GPVMapTabTileGroup]] - links tile groups to map tabs.
 * `New at 5.0` [[GPVTileGroup]] - defines a set of tiled image layers that can be turned on and off as a group.
 * `New at 5.0` [[GPVTileLayer]] - specifies the characteristics of tiled image layers.
