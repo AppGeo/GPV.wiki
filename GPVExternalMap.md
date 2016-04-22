@@ -24,21 +24,26 @@ The following substitution strings are supported:
 * {minlon} - map extent minimum longitude in decimal degrees
 * {maxlat} - map extent maximum latitude in decimal degrees
 * {maxlon} - map extent maximum longitude in decimal degrees
-* {x} - map center X in current map units
-* {y} - map center Y in current map units
-* {minx} - map extent minimum X in current map units
-* {miny} - map extent minimum Y in current map units
-* {maxx} - map extent maximum X in current map units
-* {maxy} - map extent maximum Y in current map units
-* {xm} - map center X in meters
-* {ym} - map center Y in meters
-* {minxm} - map extent minimum X in meters
-* {minym} - map extent minimum Y in meters
-* {maxxm} - map extent maximum X in meters
-* {maxym} - map extent maximum Y in meters
-* {xft} - map center X in feet
-* {yft} - map center Y in feet
-* {minxft} - map extent minimum X in feet
-* {minyft} - map extent minimum Y in feet
-* {maxxft} - map extent maximum X in feet
-* {maxyft} - map extent maximum Y in feet
+* {x} - map center X in the measurement projection's units
+* {y} - map center Y in the measurement projection's units
+* {minx} - map extent minimum X in the measurement projection's units
+* {miny} - map extent minimum Y in the measurement projection's units
+* {maxx} - map extent maximum X in the measurement projection's units
+* {maxy} - map extent maximum Y in the measurement projection's units
+* {xm} - map center X in the measurement projection converted to meters
+* {ym} - map center Y in the measurement projection converted to meters
+* {minxm} - map extent minimum X in the measurement projection converted to meters
+* {minym} - map extent minimum Y in the measurement projection converted to meters
+* {maxxm} - map extent maximum X in the measurement projection converted to meters
+* {maxym} - map extent maximum Y in the measurement projection converted to meters
+* {xft} - map center X in the measurement projection converted to feet
+* {yft} - map center Y in the measurement projection converted to feet
+* {minxft} - map extent minimum X in the measurement projection converted to feet
+* {minyft} - map extent minimum Y in the measurement projection converted to feet
+* {maxxft} - map extent maximum X in the measurement projection converted to feet
+* {maxyft} - map extent maximum Y in the measurement projection converted to feet
+
+See [[GPVSetting]] for details on the **MeasureProjection** setting.
+
+##Changes
+* `Changed at 5.0` Switched from map projection to measurement projection.
