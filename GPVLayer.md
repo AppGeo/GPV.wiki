@@ -12,12 +12,13 @@ The GPVLayer table links layers in ArcGIS Server or ArcIMS with the various laye
 * **MaxSelectionArea** - The maximum area of the box that can be used to select map features, in map units.  If null, any size box can be used for selection.
 * **MinNearestDistance** - A number specifying the first and smallest buffer distance to use in a nearest features search on this layer.  If null, defaults to 100 map units.
 * **MaxNearestDistance** - A number specifying the largest buffer distance to use in a nearest features search on this layer.  If null, defaults to the width or height of the full extent of the map, whichever is largest.
-* **BaseMapID** - Makes this layer a member of the specified base map, a set of layers that can be linked to a map tab as a group without having to individually link each one via [GPVMapTabLayer](GPVMapTabLayer).
 * **Active** - Specifies whether this layer will be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
 
 ###Setting MinNearestDistance and MaxNearestDistance
 The _MinNearestDistance_ and _MaxNearestDistance_ values control the search for nearest features on the target layer.  An initial buffer of _MinNearestDistance_ is generated around the selection features.  If target features are found in the buffer, distances to each are calculated.  Otherwise the buffer distance is increased until target features are found or _MaxNearestDistance_ is attained.  Set _MinNearestDistance_ to approximately half the average distance between the features on the layer if they are widely separated, or half the average width of the features if they share edges (such as parcels).  Setting _MinNearestDistance_ improperly can cause the nearest feature search to perform poorly.
 
-
 ###Deactivation
 Deactivating a layer will automatically deactivate all [queries](GPVQuery), [data tabs](GPVDataTab) and [layer functions](GPVLayerFunction) associated with the layer.  It will also deactivate all [proximities](GPVProximity) that are solely dependent on the layer.
+
+##Changes
+* `Removed at 5.0` **BaseMapID** - The previous base mapping capabilities have been replaced with support for tiled image layers.
