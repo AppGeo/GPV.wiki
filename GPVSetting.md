@@ -17,9 +17,9 @@ The GPVSetting table contains instance-level settings for the GPV.  Prior to ver
 * **FullExtent** - A comma separated list of four numbers (left, bottom, right, top) defining the full extent for the GPV in MeasureProjection coordinates (see below).  This extent sets the initial zoom level and is accessible via the _Full View_ button.
 * **ZoomLevels** - The number of zoom levels to provide in the zooming controls on the map.  Level 1 shows the entire world and each level is a 2x zoom in from the previous one.
 * **ShowScaleBar** - Valid values are "yes" and "no".  If set to "yes", a one-inch scale bar, labeled in feet, will display at the lower-left corner of the map.
-* `New at 5.0` **MapProjection** - A Proj4 string specifying the projection of map services accessed by this GPV instance.
+* `New at 5.0` **MapProjection** - A [Proj4](Proj4-Projection-Specification) string specifying the projection of map services accessed by this GPV instance.
 The default is the standard Web Mercator projection.  If your map services are in Web Mercator this setting should be set to null.
-* `New at 5.0` **MeasureProjection** - A Proj4 string specifying the projection to be used for coordinate display, calculating measurements, and the FullExtent setting (see above).  If set to null, this will default to MapProjection.
+* `New at 5.0` **MeasureProjection** - A [Proj4](Proj4-Projection-Specification) string specifying the projection to be used for coordinate display, calculating measurements, and the FullExtent setting (see above).  If set to null, this will default to MapProjection.
 * **MeasureUnits** - The units that will be displayed by the measurement tools. Valid values are "feet", "meters" or "both".
 
 ###Selection Symbology
