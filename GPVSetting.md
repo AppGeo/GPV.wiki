@@ -1,4 +1,4 @@
-This table contains instance-level settings for the GPV.  Prior to version 5.0 these settings were in the &lt;appSettings&gt; section of the [Web.config](Web.config-Settings) file.  Each setting is a row in this table.
+The GPVSetting table contains instance-level settings for the GPV.  Prior to version 5.0 these settings were in the &lt;appSettings&gt; section of the [Web.config](Web.config-Settings) file.  Each setting is a row in this table.
 
 ##Columns
 * **Setting** - A unique identifier for this setting (not null).
