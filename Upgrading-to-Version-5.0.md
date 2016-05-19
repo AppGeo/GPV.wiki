@@ -57,3 +57,5 @@ Once all key mismatches have been corrected and running *GPV50_SQLServer_Check_I
 ### 6. Complete the installation
 
 You can now set the database connection and table prefix in the Web.config file and test the GPV 5.0 installation by running the app.
+
+At this point you have replicated the configuration of your version 4.2 instance in version 5.0.  If you would like to use the new tiled image layers feature follow the steps in [[Transition to Tiles in Version 5.0]].
