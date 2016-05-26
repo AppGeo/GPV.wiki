@@ -96,10 +96,18 @@ Then connect the tile group to your map:
         '<your map tab ID>', 'EsriGroup', 1, 1
     )
 
-The Esri tiles should now display under your dynamic map service.  If they do not, do the following:
+The Esri tiles should now display under your dynamic map service.  
 
-1. Open your browser's developer tools (Ctrl-Shift-I in Chrome or Firefox, F12 in IE or Edge) and select Network.
+###Solving Tile Display Problems
+
+**If tiles do not appear to be drawing**, do the following:
+
+1. Open your browser's developer tools (_Ctrl-Shift-I_ in Chrome or Firefox, _F12_ in IE or Edge) and select _Network_.
 2. Pan the GPV map and watch for calls to fetch the tiles images in the Network window.
 3. If the Status code for a tile call is 404 you have probably configured the URL incorrectly.  See [[GPVTileLayer]] for details.
 4. If the Status code is in the 500 range the server providing the tile is probably having problems.  Try again later.
 5. If the Status code is 200, your dynamic map is probably drawing with an opaque background color that hides the tiles.  In ArcMap change the background of the map to transparent and republish it as a service.
+
+**If tiles are appearing, but they are jumbled** or are showing the wrong area (i.e., out in the ocean) you may have accidently swapped the {x} and {y} substitutions in the URL.  Reverse them and see if they draw correctly.
+
+**If tiles from ArcGIS for Server are drawing but appear to be shifted** at some zoom levels you may not have set the scales for those levels correctly in ArcGIS for Server Manager.  Check that your scales have exactly the values in the _Requirement: Google Tiling Scheme_ section above.  Each scale should be exactly half of the scale preceding it, rounded to six decimal places. 
