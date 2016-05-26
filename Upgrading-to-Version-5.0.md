@@ -35,13 +35,15 @@ In your database run *GPV50_SQLServer_Check_IDs.sql* to see if you have any mism
 
 If the number of mismatches is not zero, investigate the mismatching keys with SELECT statements and correct the cases as necessary.  An example for the  mismatches above:
 
-    SELECT ApplicationID from GPV50Application where ApplicationID not in (SELECT ApplicationID from GPV50ApplicationMapTab)`
+    SELECT ApplicationID from GPV50Application where ApplicationID not in 
+        (SELECT ApplicationID from GPV50ApplicationMapTab)
 
 |ApplicationID|
 |-------------|
 |ForestryApp|
 
-    SELECT ApplicationID, MapTabID from GPV50ApplicationMapTab where ApplicationID not in (SELECT ApplicationID from GPV50Application)
+    SELECT ApplicationID, MapTabID from GPV50ApplicationMapTab where ApplicationID not in 
+        (SELECT ApplicationID from GPV50Application)
 
 |ApplicationID|MapTabID|
 |-------------|--------|
