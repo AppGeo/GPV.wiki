@@ -57,10 +57,49 @@ When generating tiles in ArcGIS for Server Manager, select _ArcGIS Online / Bing
 |282.124294|21||
 |141.062147|22||
 
-###Switching the GPV Configuration to Web Mercator
+###Upgrading an Existing GPV Instance for Tiles
 
-###Adding Tile Layers
+Follow these steps to upgrade an existing GPV instance for displaying tiled image layers.  If you have not done so already, do the steps in [[Upgrading to Version 5.0]] first.
 
-###Updating Markup
+####1. Switch the GPV Configuration to Web Mercator
 
-_more to come..._
+In the [[GPVSetting]] table, your original projection settings were converted to a single Proj4 string that's now in the MapProjection setting.  The MeasureProjection setting should currently be null, which means that measurements are performed in the map's coordinate system.
+
+To switch your GPV to Web Mercator, copy the value from MapProjection into MeasureProjection then set MapProjection to null (type Ctrl-0 into the cell in the SQL Server Management Studio table editor).  MapProjection defaults to Web Mercator when it is set to null.  With MeasureProjection set to your old projection the GPV tools will continue to return coordinates and measurements in that coordinate system.
+
+####2. Check Map Services
+
+Find the map services you have configured in the MapHost and MapService columns of the [[GPVMapTab]] table.  Put each unique MapHost URL in a browser, adding _/arcgis/rest/services_ to the end, to view its ArcGIS for Server configuration.  Click on each of your active map services and make sure that it has Web Mercator as its projection.  It should look like this:
+
+> **Spatial Reference:** 102100  (3857) 
+
+####3. Update Markup
+
+All of the markups in your [[GPVMarkup]] table still have coordinates in your original projection so they will draw in the wrong location in Web Mercator if not corrected.  To project them to Web Mercator, run the page _UpdateMarkup.ashx_ in a browser.  It will give you a message saying whether or not it was successful.  If it did succeed there will be a setting named MarkupUpdated in your [[GPVSetting]] table which will prevent that page from running again.
+
+Go into your GPV and verify that the markup is drawing correctly relative to your map services.  If so, it is recommended that you delete _UpdateMarkup.ashx_ and the MarkupUpdated setting in the [[GPVSetting]] table as they are no longer needed.
+
+####4. Add Tile Layers
+
+You can now add tile layers to your configuration.  As a test, add the Esri World Street Map tiles to one of your maps.  Use this SQL to define the tile group and layer (modify the table name prefix as necessary):
+
+    insert into GPVTileGroup (TileGroupID, DisplayName) values ('EsriGroup', 'Esri Street Map')
+    insert into GPVTileLayer (TileLayerID, TileGroupID, URL, Attribution, Overlay, SequenceNo) values (
+        'EsriStreetMap', 'EsriGroup', 
+        'http://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        '© Esri', 0, 1
+    )
+
+Then connect the tile group to your map:
+
+    insert into GPVMapTabTileGroup (MapTabID, TileGroupID, CheckInLegend, SequencNo) values (
+        '<your map tab ID>', 'EsriGroup', 1, 1
+    )
+
+The Esri tiles should now display under your dynamic map service.  If they do not, do the following:
+
+1. Open your browser's developer tools (Ctrl-Shift-I in Chrome or Firefox, F12 in IE or Edge) and select Network.
+2. Pan the GPV map and watch for calls to fetch the tiles images in the Network window.
+3. If the Status code for a tile call is 404 you have probably configured the URL incorrectly.  See [[GPVTileLayer]] for details.
+4. If the Status code is in the 500 range the server providing the tile is probably having problems.  Try again later.
+5. If the Status code is 200, your dynamic map is probably drawing with an opaque background color that hides the tiles.  In ArcMap change the background of the map to transparent and republish it as a service.
