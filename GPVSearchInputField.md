@@ -5,7 +5,7 @@ Each [search](GPVSearch) form in the GPV must have one or more input fields asso
 * **DisplayName** - The label to appear next to this input field (not null).
 * **ColumnName** - The column to query in the SQL SELECT statement for this input (not null).  Can be any valid column expression, including a computation or function.
 * **FieldType** - The type of input field to provide (not null).  One of:
-  * _autocomplete_ - Provides a text box which shows valid values in a list as the user types.
+  * _[autocomplete](Search-Autocomplete-Stored-Procedure)_ - Provides a text box which shows valid values in a list as the user types.
   * _date_ - Provides a text box and popup calendar for entering a date value.
   * _daterange_ - Provides two text boxes and popup calendars for searching a range of date values.
   * _[list](Search-List-Stored-Procedure)_ - Provides a dropdown list of valid values.
