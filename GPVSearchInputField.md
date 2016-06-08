@@ -8,7 +8,7 @@ Each [search](GPVSearch) form in the GPV must have one or more input fields asso
   * _autocomplete_ - Provides a text box which shows valid values in a list as the user types.
   * _date_ - Provides a text box and popup calendar for entering a date value.
   * _daterange_ - Provides two text boxes and popup calendars for searching a range of date values.
-  * _list_ - Provides a dropdown list of valid values.
+  * _[list](Search-List-Stored-Procedure)_ - Provides a dropdown list of valid values.
   * _number_ - Provides a text box for entering a numeric value.
   * _numberrange_ - Provides two text boxes for searching a range of numeric values.
   * _text_ - Provides a box to search for text exactly matching the entered value.
