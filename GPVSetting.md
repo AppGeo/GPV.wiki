@@ -64,7 +64,7 @@ All legend symbol swatches for all of the layers in a map service dataframe are 
 * `New at 5.0` **SearchAutoSelect** - Valid value are "yes" and "no".  If set to "yes", the Search command will automatically select and zoom to a feature if only one was found.
 
 ###Customization
-* **CustomStyleSheet** - A URL pointing to a custom stylesheet containing styles for the header and footer on the viewer page.  Can be left blank if no custom styling is required. See [Stylesheet Customization](Stylesheet-Customization).
+* **CustomStyleSheet** - A URL pointing to a custom stylesheet containing styles for the header and footer on the viewer page.  Can be left blank if no custom styling is required. See [Stylesheet Customization](Stylesheet-Customization). `New at 5.0` Share panel fonts can be changed via the Customize.CSS
 
 ###Timeouts
 * **MarkupTimeout** - The time, in days, that markup group will remain in the markups list since it was last viewed or edited.  Markup groups that are not accessed for this many days are no longer accessible in the GPV but remain in the database.
