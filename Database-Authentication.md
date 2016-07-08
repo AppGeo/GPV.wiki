@@ -1,12 +1,26 @@
 In this GPV authentication mode users are authenticated based on account data stored in the [GPVUser](GPVUser) table.  The GPV will present a login page to unauthenticated users. 
 
 ###IIS Virtual Directory Settings
-Bring up the property page for the virtual directory containing your GPV instance and select the following settings:
-* In Directory Security > Authentication and Access Control > Edit...
- * check Enable Anonymous Access
- * uncheck Integrated Windows Authentication
-* In Directory Security > Secure Communications > Edit...
- * check Require Secure Channel (SSL) - the GPV will have to be accessed using the HTTPS protocol
+
+For IIS for Windows Server 2012:
+
+Bring up the Features View for the virtual directory containing your GPV instance and select the following settings:
+* IIS > Authentication
+ * Anonymous Authentication - Enabled
+ * ASP.NET Impersonation - Disabled
+ * Forms Authentication - Enabled
+ * Windows Authentication - Disabled
+* IIS > SSL Settings
+ * Require SSL - Checked
+
+For Older IIS Versions:
+
+`Bring up the property page for the virtual directory containing your GPV instance and select the following settings:`
+> * In Directory Security > Authentication and Access Control > Edit...
+>  * check Enable Anonymous Access
+>  * uncheck Integrated Windows Authentication
+> * In Directory Security > Secure Communications > Edit...
+>  * check Require Secure Channel (SSL) - the GPV will have to be accessed using the HTTPS protocol
 
 ###Web.config Settings
 * Set _FormsAuthenticationMode_ in &lt;appSettings&gt; to "database".
