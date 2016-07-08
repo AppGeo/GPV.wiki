@@ -2,7 +2,7 @@ In this GPV authentication mode users are authenticated based on account data st
 
 ###IIS Virtual Directory Settings
 
-For IIS for Windows Server 2012:
+_For IIS for Windows Server 2012:_
 
 Bring up the Features View for the virtual directory containing your GPV instance and select the following settings:
 * IIS > Authentication
@@ -13,14 +13,14 @@ Bring up the Features View for the virtual directory containing your GPV instanc
 * IIS > SSL Settings
  * Require SSL - Checked
 
-For Older IIS Versions:
+_For Older IIS Versions:_
 
-`Bring up the property page for the virtual directory containing your GPV instance and select the following settings:`
-> * In Directory Security > Authentication and Access Control > Edit...
->  * check Enable Anonymous Access
->  * uncheck Integrated Windows Authentication
-> * In Directory Security > Secure Communications > Edit...
->  * check Require Secure Channel (SSL) - the GPV will have to be accessed using the HTTPS protocol
+Bring up the property page for the virtual directory containing your GPV instance and select the following settings:
+* In Directory Security > Authentication and Access Control > Edit...
+ * check Enable Anonymous Access
+ * uncheck Integrated Windows Authentication
+ * In Directory Security > Secure Communications > Edit...
+ * check Require Secure Channel (SSL) - the GPV will have to be accessed using the HTTPS protocol
 
 ###Web.config Settings
 * Set _FormsAuthenticationMode_ in &lt;appSettings&gt; to "database".
