@@ -11,7 +11,7 @@ The GPVTileLayer specifies the characteristics of a single tiled image layer.
 * **Active** - Specifies whether this tile layer will be available for use, 1 for yes and 0 for no. If null, defaults to 0 (no).
 
 ###URL Substitutions
-The GPV will substitute particular character strings in the URL with data appropriate for the current tile.  For example this URL configured for CartoDB's gray-scale map:
+The GPV will substitute particular character strings in the URL with data appropriate for the current tile.  For example this URL configured for CARTO's gray-scale map:
 
  `http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png`
 
@@ -25,9 +25,14 @@ The following substitution strings are supported:
 * {y} - tile row number
 * {x} - tile column number
 * {s} - subdomain, ''a'', ''b'', or ''c'' on a rotating basis.  Improves performance if available.  Not all tiled image services support this.
-* {minx} - Minimum X coordinate for accessing dynamic, non-tiled, map services
-* {miny} - Minimum Y coordinate for accessing dynamic, non-tiled, map services
-* {maxx} - Maximum X coordinate for accessing dynamic, non-tiled, map services
-* {maxy} - Maximum y coordinate for accessing dynamic, non-tiled, map services
+* {minx} - minimum X coordinate for accessing dynamic, non-tiled, map services
+* {miny} - minimum Y coordinate for accessing dynamic, non-tiled, map services
+* {maxx} - maximum X coordinate for accessing dynamic, non-tiled, map services
+* {maxy} - maximum y coordinate for accessing dynamic, non-tiled, map services
 
-These substitutions are defined by the [TileLayer](http://leafletjs.com/reference.html#tilelayer) object in Leaflet.  Only the standard Web Mercator-based tiling scheme is supported.
+The first four substitutions are defined by the [TileLayer](http://leafletjs.com/reference.html#tilelayer) object in Leaflet.  Only the standard Web Mercator-based tiling scheme is supported.
+
+###Tiles from Dynamic Map Services
+You can render tiles from dynamic map services, such as a WMS or the Esri REST API, using the minimum and maximum X and Y substitutions in the URL.  Such tiles will likely draw more slowly than static tiles when first accessed because the map server must generate the tile images on demand.  But once loaded in the browser they will act just like static tiles.
+
+Labeling can be a problem on dynamically rendered tiles.  The map service may attempt to fit labels within the small extent of the tile image.  Labels for lines and polygons may be repeated from one tile to the next.  In most cases labels will not cross tile edges.  In some cases labels may be clipped at those edges.  The map service is unaware of the tiling happening on the browser and sees each tile request as a unique map image.  The resulting tiled map can look odd.  You will probably want to obtain dynamic tiles from map services than have little or no labeling.  Esri annotation features should draw correctly across tile edges.
