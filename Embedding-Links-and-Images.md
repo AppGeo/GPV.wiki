@@ -12,7 +12,7 @@ Links and images can be shown in data tabs and the identify popup window by embe
 [<link url> <thumbnail image url>]
 ```
 
-Use this when you have a small thumbnail image that will fit in the display area.
+Use this when you have a small thumbnail image that will fit in the display area.  The thumbnail image URL must end with one of these format extensions: .JPG, .GIF, or .PNG.  If necessary, you can add a fake parameter onto your URL with this extension (e.g. "?ext=.jpg").
 
 **Scaled image link**
 
