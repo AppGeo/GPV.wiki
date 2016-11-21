@@ -10,7 +10,7 @@ _Platform_ - The GPV is written in C# and runs on the **.NET Framework 4.0**. It
   c:\> cd c:\windows\Microsoft.NET\Framework\v2.0.30319
   c:\> aspnet_regiis -i
 ```
-_Database Server_ - The GPV can use either **Microsoft SQL Server** (2012, 2008, 2003, 2005 or 2005 Express) or **Oracle**(versions 9i or 10g) to store its configuration data. Either of these can be installed on any machine available to the web server via an internal network.
+_Database Server_ - The GPV can use either **Microsoft SQL Server** (2014, 2012, 2008, 2003, 2005 or 2005 Express) or **Oracle**(versions 9i or 10g) to store its configuration data. Either of these can be installed on any machine available to the web server via an internal network.
 
 _Database Connectivity_ - The GPV uses OLEDB to connect to databases. Though only SQL Server and Oracle have been tested, potentially any database with an OLEDB provider can be accessed by the GPV. SQL Server connectivity via OLEDB is built into your web server. For Oracle connectivity, your web server must have the **Oracle Provider for OLEDB** installed, which requires the following:
 
