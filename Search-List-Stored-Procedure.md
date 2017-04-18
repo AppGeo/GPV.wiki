@@ -1,16 +1,16 @@
 This stored procedure provides valid values for a dropdown list in a search form.  It is configured in the **StoredProc** column of [[GPVSearchInputField]] when **FieldType** is set to _list_.
 
-###Input
+### Input
 This stored procedure does not normally take any parameters.  If provided, the optional single parameter receives the role of the current user.
 
-###Processing
+### Processing
 The stored procedure should retrieve all valid values for the search dropdown list from the tables and views in the database. 
 
-###Output
+### Output
 A single SQL result set containing multiple rows and one column of valid values.  Column names are ignored. 
 
 
-###Basic Example
+### Basic Example
 This procedure returns a list of real property map numbers.
 
 **SQL Server**
