@@ -1,12 +1,12 @@
 This stored procedure fills the grid on the top Selection Panel with data about the selected features on the map.  It may filter those features, only returning data for the ones that pass certain criteria.  Features that are filtered out will display in gray on the map.  This procedure is configured in the **StoredProc** column of [GPVQuery](GPVQuery).
 
-###Input
+### Input
 The first parameter receives a text string containing a comma-delimited list of IDs for the selected features on the map.  This parameter should be defined as type TEXT / NTEXT (SQL Server) or CLOB / NCLOB (Oracle) to handle text strings of any length.  If provided, the optional second parameter receives the role of the current user.
 
-###Processing
+### Processing
 The stored procedure should convert the feature ID list to an in-memory table with the [list-to-table conversion function](List-to-Table-Conversion-Function) and use this table in a correlated subquery to fetch the appropriate rows.
 
-###Output 
+### Output 
 A single SQL result set containing multiple rows and columns.  The column names and data values will appear in the grid exactly as the are provided in this result set, so alias column names and format the data as necessary.  
 
 The result set must also contain the following two columns:
@@ -23,7 +23,7 @@ None of the columns above will be displayed on the grid.
 
 Normally, when map features have a one-to-one relationship with database rows, the MapID and DataID should be set to the same value.  However, the GPV does support a one-to-many relationship between map features and database rows, such as the relationship between parcel polygons and condominiums.  In such cases, the procedure should return multiple rows with the same MapID and different DataIDs.  See [Map and Data IDs](Map-and-Data-IDs) for more information.
 
-###Basic Example
+### Basic Example
 This procedure returns the address, city and size in acres for properties that are greater than 10 acres.
 
 **SQL Server**
