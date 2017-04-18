@@ -66,14 +66,14 @@ Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [
 * Create the stored procedure.
 * Test the stored procedure by running the procedure with a value.
 * Edit the [[GPVDataTab]] table and enter the information for the minimum following fields.
-** QueryID – unique identifier to the query can be the same as the DisplayName.
-** LayerID – the name of the LayerID from the GPVLayers table that this query will be using.
-** DisplayName – how the name of the query should appear on the page.
-** ConnectionID – contains the connection string information to connect to a database (NOTE if you are using another database you will have to set up the connection information in the GPVConnection table. If left blank it will default to the connection string previously configured in the web.config file.
-** StoredProcedure – the name of the stored procedure that you just set up to call this data.
-** SequenceNo – set this to a number to configure what order you would like this query to appear in your list of queries.
+  * QueryID – unique identifier to the query can be the same as the DisplayName.
+  * LayerID – the name of the LayerID from the GPVLayers table that this query will be using.
+  * DisplayName – how the name of the query should appear on the page.
+  * ConnectionID – contains the connection string information to connect to a database (NOTE if you are using another database you will have to set up the connection information in the GPVConnection table. If left blank it will default to the connection string previously configured in the web.config file.
+  * StoredProcedure – the name of the stored procedure that you just set up to call this data.
+  * SequenceNo – set this to a number to configure what order you would like this query to appear in your list of queries.
 * Edit the [[GPVLayer]] table and set the KeyField to the map ID that you will be using in your query (i.e. if the layer is parcels the KeyField might be MAP_PAR_ID)
-** You can also set the MaxNumberSelected and MaxAreaSelected if you have a really large dataset.
+  * You can also set the MaxNumberSelected and MaxAreaSelected if you have a really large dataset.
 * Edit the [[GPVMapTabLayer]] table and set the AllowTarget field for the layer you are querying on to 1 for yes.
 
 ***Setup a Data Tab***
@@ -83,12 +83,12 @@ Here is a good time to distinguish between a [data ID](Map and Data IDs) and a [
 * Create the stored procedure.
 * Test the stored procedure by running the procedure with a value.
 * Edit the [[GPVDataTab]] table and enter the information for the minimum following fields.
-** DataTabID – unique identifier to the data tab can be the same as the DisplayName.
-** LayerID – the name of the LayerID from the GPVLayers table that this procedure will be using.
-** DisplayName – how the name of the data tab should appear on the page.
-** ConnectionID – contains the connection string information to connect to a database (NOTE if you are using another database you will have to set up the connection information in the [[GPVConnection]] table. If left blank it will default to the connection string previously configured in the web.config file.
-** StoredProcedure – the name of the stored procedure that you just set up to call this data.
-** SequenceNo – set this to a number to configure what order you would like this tab to appear if you have more than one data tabs.
+  * DataTabID – unique identifier to the data tab can be the same as the DisplayName.
+  * LayerID – the name of the LayerID from the GPVLayers table that this procedure will be using.
+  * DisplayName – how the name of the data tab should appear on the page.
+  * ConnectionID – contains the connection string information to connect to a database (NOTE if you are using another database you will have to set up the connection information in the [[GPVConnection]] table. If left blank it will default to the connection string previously configured in the web.config file.
+  * StoredProcedure – the name of the stored procedure that you just set up to call this data.
+  * SequenceNo – set this to a number to configure what order you would like this tab to appear if you have more than one data tabs.
 
 ***Setup an Identify procedure***
 * The easiest way to get an identify procedure jump started is to use your existing Data Tab stored procedures.
@@ -100,14 +100,14 @@ Note: For more information on the SQL syntax look for TransactSQL references on 
 
 ***Set up Proximity Tables***
 * Edit [[GPVProximity]] table and enter the information for the minimum following fields.
-** ProximityID – unique ID used to identify the proximity option.
-** DisplayName – how you would like the proximity selection text to appear in the dropdown list.
-** SequenceNo – the number for the order in which this proximity setting will appear in the dropdown list.
-** Distance – the distance to buffer the selection in map units
-** IsDefault – specifies whether or not this is the default proximity setting in your dropdown list. If left null defaults to 1.
+  * ProximityID – unique ID used to identify the proximity option.
+  * DisplayName – how you would like the proximity selection text to appear in the dropdown list.
+  * SequenceNo – the number for the order in which this proximity setting will appear in the dropdown list.
+  * Distance – the distance to buffer the selection in map units
+  * IsDefault – specifies whether or not this is the default proximity setting in your dropdown list. If left null defaults to 1.
 * Edit the [[GPVLayerProximity]] table and enter the information for the minimum following fields.
-** ProximityID – the ID of the proximity buffer you are using.
-** LayerID – the ID of the layer you are buffering 
+  * ProximityID – the ID of the proximity buffer you are using.
+  * LayerID – the ID of the layer you are buffering 
 * Edit the [[GPVMapTabLayer]] table and set the AllowSelection field for the layer you are querying on to 1 for yes.
 
 Note: Depending on what you are querying and how large the result set it you may want to set MinNearestDistance and MaxNearestDistance in the [[GPVLayer]] Table.
@@ -122,63 +122,63 @@ The GPV offers 4 different types of interactive functionality for working with l
 ***Identify***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
-** Write your query using the [[Identify Stored Procedure]] as an example. 
-** Create the stored procedure.
+  * Write your query using the [[Identify Stored Procedure]] as an example. 
+  * Create the stored procedure.
 * Edit the [[GPVLayerFunction]] table.
-** Set the Function field to identify.
-** Set the StoredProc field to the name of the stored procedure you just created.
+  * Set the Function field to identify.
+  * Set the StoredProc field to the name of the stored procedure you just created.
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the layer feature with the Identify tool in the map pane.
 
 ***Map Tip***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
-** Write your query using the [[Map Tip Stored Procedure]] as an example.
-** Create the stored procedure.
+  * Write your query using the [[Map Tip Stored Procedure]] as an example.
+  * Create the stored procedure.
 * Edit the [[GPVLayerFunction]] table.
-** Set the Function field to maptip.
-** Set the StoredProc field to the name of the stored procedure you just created.
+  * Set the Function field to maptip.
+  * Set the StoredProc field to the name of the stored procedure you just created.
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by hovering over the layer feature with the Identify tool in the map pane.
 
 ***Mailing Labels***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
-** Write your query using the [[Mailing Label Stored Procedure]] as an example. You need to choose which fields you would like to appear on your mailing labels. NOTE: Be careful with parcel data and make sure that you choose the correct address field if you are working with multiple address fields (i.e. parcel address vs. owner address). 
-** Create the stored procedure.
+  * Write your query using the [[Mailing Label Stored Procedure]] as an example. You need to choose which fields you would like to appear on your mailing labels. NOTE: Be careful with parcel data and make sure that you choose the correct address field if you are working with multiple address fields (i.e. parcel address vs. owner address). 
+  * Create the stored procedure.
 * Edit the [[GPVLayerFunction]] table.
-** Set the Function field to mailinglabel.
-** Set the StoredProc field to the name of the stored procedure you just created.
+  * Set the Function field to mailinglabel.
+  * Set the StoredProc field to the name of the stored procedure you just created.
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the Mailing Labels link on the Selection Tab.
 
 ***Export***
 * Open your SQL Manager.
 * Navigate to your database and create a new stored procedure.
-** Write your query using the [[Export Stored Procedure]] as an example. You need to choose which fields you would like to appear in your spreadsheet. NOTE: It is important that you alias your fields in your stored procedure. If you don't the field names will appear as they are in your database in your spreadsheet. NOTE: Be careful with parcel data and make sure that you choose the correct address field if you are working with multiple address fields (i.e. parcel address vs. owner address).
-** Create the stored procedure.
+  * Write your query using the [[Export Stored Procedure]] as an example. You need to choose which fields you would like to appear in your spreadsheet. NOTE: It is important that you alias your fields in your stored procedure. If you don't the field names will appear as they are in your database in your spreadsheet. NOTE: Be careful with parcel data and make sure that you choose the correct address field if you are working with multiple address fields (i.e. parcel address vs. owner address).
+  * Create the stored procedure.
 * Edit the [[GPVLayerFunction]] table.
-** Set the Function field to export.
-** Set the StoredProc field to the name of the stored procedure you just created.
+  * Set the Function field to export.
+  * Set the StoredProc field to the name of the stored procedure you just created.
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the To SpreadSheet link on the Selection Tab.
 
 **Setup Legend Tab**
 * Edit the [[GPVApplication]] table for your current application and enter the information for the minimum following fields.
-** FunctionTab = make sure that legend is one of the options entered. These options are comma separated if there is more than one.
+  * FunctionTab = make sure that legend is one of the options entered. These options are comma separated if there is more than one.
 
 Then do one of the following depending on various layer functionality configuration described in the following tables:
 
 For individual layers that have added functionality:
 * Edit the [[GPVMapTabLayer]] table for your current application and enter the information for the minimum following fields.
-** ShowInLegend = enter a 1 for each field that you want to show in the legend.
+  * ShowInLegend = enter a 1 for each field that you want to show in the legend.
 
 or
 
 For a group of layers that are part of the base map that are turned on for viewing purposes only:
 If you want all the layers in your base map to appear:
 * Edit the [[GPVMapTab]] table for your current application and enter the information for the minimum following fields.
-** ShowBaseMapInLegend = enter a 1 to show all layers in base map in the legend. NOTE: A BaseMapID needs to be set in the [[GPVMapTab]] as well.
+  * ShowBaseMapInLegend = enter a 1 to show all layers in base map in the legend. NOTE: A BaseMapID needs to be set in the [[GPVMapTab]] as well.
 
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the Legend Tab.
@@ -186,14 +186,14 @@ If you want all the layers in your base map to appear:
 **Setup Location Tab**
 *Create a separate .mxd of a locus map for the area with which you are working and set up a map service for it. This will most likely be your municipality.
 * Edit  the [[GPVMapTab]] table and enter the information for the minimum following fields.
-** MapTabID = can be whatever you want this is for internal tabular use only
-** DisplayName = how you would like this map to be titled in this instance of the GPV Application site
-** MapHost = the name or IP of the machine that is hosting your ArcIMS map service
-** MapService = the name of your map service
-** DataFrame = if using an ArcMap service this can be set to a specific data frame if you have multiple data frames set up in the .mxd
+  * MapTabID = can be whatever you want this is for internal tabular use only
+  * DisplayName = how you would like this map to be titled in this instance of the GPV Application site
+  * MapHost = the name or IP of the machine that is hosting your ArcIMS map service
+  * MapService = the name of your map service
+  * DataFrame = if using an ArcMap service this can be set to a specific data frame if you have multiple data frames set up in the .mxd
 * Edit the [[GPVApplication]] table for your current application and enter the information for the minimum following fields.
-** FunctionTab = make sure that location is one of the options entered. These options are comma separated if there is more than one.
-** OverviewMap = Set the MapTabID that you just configured in your [[GPVMapTab]] table.
+  * FunctionTab = make sure that location is one of the options entered. These options are comma separated if there is more than one.
+  * OverviewMap = Set the MapTabID that you just configured in your [[GPVMapTab]] table.
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the Location Tab.
 
@@ -201,14 +201,14 @@ If you want all the layers in your base map to appear:
 **Setup Markup Tab**
 Please note that there are no restrictions on allowing users access to your markup tab or adding markups to your maps. Users are allowed to add markups to whatever maps you make available for markup. If you are interested in limiting access to this tab to your employees only you will have to create two instances of the viewer one with markup for your intranet and one without markup for your internet.
 * Edit the [[GPVMarkupCategory]] table and enter the information for the minimum following fields.
-** CategoryID = can be whatever you want this is for internal tabular use only.
-** DisplayName = enter a name that will appear for this markup category on the GPV Application site.
+  * CategoryID = can be whatever you want this is for internal tabular use only.
+  * DisplayName = enter a name that will appear for this markup category on the GPV Application site.
 * Edit the [[GPVApplicationMarkupCategory]] table and enter the information for the minimum following fields.
-** ApplicationID = enter the ApplicationID  that corresponds to your application in the [[GPVApplication]] table
-** CategoryID = enter the  CategoryID for this markup that corresponds to the CategoryID entered in the [[GPVMarkupCategory]] table.
-** SequenceNo = enter the sequence number for which you would like this markup to appear.
+  * ApplicationID = enter the ApplicationID  that corresponds to your application in the [[GPVApplication]] table
+  * CategoryID = enter the  CategoryID for this markup that corresponds to the CategoryID entered in the [[GPVMarkupCategory]] table.
+  * SequenceNo = enter the sequence number for which you would like this markup to appear.
 * Edit the [[GPVApplication]] table for your current application and enter the information or the minimum following fields.
-** FunctionTab = make sure that markup is one of the options entered. These options are comma separated if there is more than one.
+  * FunctionTab = make sure that markup is one of the options entered. These options are comma separated if there is more than one.
 *Run CheckConfiguration and RefreshSite.
 *Test the tool by clicking on the Markup Tab and adding a markup to the site.
 *To access the data input by the Markup tab replace the CheckConfiguration in the URL with DownloadMarkup to extract markup information. 
