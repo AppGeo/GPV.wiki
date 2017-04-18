@@ -97,7 +97,7 @@ create or replace package GPVPackage as
   end GPVPackage;
 ```
 
-###How to make TIFF images work with GPV
+### How to make TIFF images work with GPV
 
 by [Xia Jin](mailto:xjin@mansfieldma.com), GIS Manager, Town of Mansfield
 
