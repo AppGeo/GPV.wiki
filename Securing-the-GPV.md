@@ -1,6 +1,6 @@
 An instance of the GPV can be configured for either public access or secured private access.  For private access, users must first identify themselves to the GPV.  The technical term for this process is "authentication".  Once authenticated, private users are then given authorized access to secured parts of the GPV based on their roles.  
 
-###Authentication Modes
+### Authentication Modes
 The GPV supports four different modes of authentication.  
 
 * [No Authentication](No-Authentication) - Public access.  A login for access to the administrative tools is specified in the Web.config file.
@@ -10,7 +10,7 @@ The GPV supports four different modes of authentication.
 
 An instance of the GPV can only be set to one of these modes.  Two or more instances of the GPV having different authentication modes can share a single set of configuration tables, letting you manage both public and private capabilities from a centralized configuration.
 
-###Roles
+### Roles
 The GPV has three built in roles:
 
 * **public** - Automatically assigned to all unauthenticated users
@@ -19,7 +19,7 @@ The GPV has three built in roles:
 
 You can create additional roles simply by specifying them for users in the [GPVUser](GPVUser) table.  Users assigned to a specific role have also access to all secured parts marked for the _private_ role as well as all publicly accessible parts.
 
-###Securables
+### Securables
 Securable parts of the GPV are:
 * [Applications](GPVApplication)
 * [Markup Categories](GPVMarkupCategory)
