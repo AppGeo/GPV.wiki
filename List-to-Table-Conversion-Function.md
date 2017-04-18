@@ -2,7 +2,7 @@ Some of the stored procedures called by the GPV take in a text string containing
 
 See [Query Stored Procedure](Query-Stored-Procedure), [Mailing Label Procedure](Mailing-Label-Stored-Procedure) and [Export Stored Procedure](Export-Stored-Procedure) for examples of how to use this function in stored procedures.
 
-###Basic Example
+### Basic Example
 **SQL Server**
 
     create function ToCharTable(@list ntext, @delimiter nchar(1) = N',')
