@@ -180,11 +180,11 @@ If you want all the layers in your base map to appear:
 * Edit the [[GPVMapTab]] table for your current application and enter the information for the minimum following fields.
   * ShowBaseMapInLegend = enter a 1 to show all layers in base map in the legend. NOTE: A BaseMapID needs to be set in the [[GPVMapTab]] as well.
 
-*Run CheckConfiguration and RefreshSite.
-*Test the tool by clicking on the Legend Tab.
+* Run CheckConfiguration and RefreshSite.
+* Test the tool by clicking on the Legend Tab.
 
 **Setup Location Tab**
-*Create a separate .mxd of a locus map for the area with which you are working and set up a map service for it. This will most likely be your municipality.
+* Create a separate .mxd of a locus map for the area with which you are working and set up a map service for it. This will most likely be your municipality.
 * Edit  the [[GPVMapTab]] table and enter the information for the minimum following fields.
   * MapTabID = can be whatever you want this is for internal tabular use only
   * DisplayName = how you would like this map to be titled in this instance of the GPV Application site
@@ -194,8 +194,8 @@ If you want all the layers in your base map to appear:
 * Edit the [[GPVApplication]] table for your current application and enter the information for the minimum following fields.
   * FunctionTab = make sure that location is one of the options entered. These options are comma separated if there is more than one.
   * OverviewMap = Set the MapTabID that you just configured in your [[GPVMapTab]] table.
-*Run CheckConfiguration and RefreshSite.
-*Test the tool by clicking on the Location Tab.
+* Run CheckConfiguration and RefreshSite.
+* Test the tool by clicking on the Location Tab.
 
 
 **Setup Markup Tab**
@@ -209,9 +209,9 @@ Please note that there are no restrictions on allowing users access to your mark
   * SequenceNo = enter the sequence number for which you would like this markup to appear.
 * Edit the [[GPVApplication]] table for your current application and enter the information or the minimum following fields.
   * FunctionTab = make sure that markup is one of the options entered. These options are comma separated if there is more than one.
-*Run CheckConfiguration and RefreshSite.
-*Test the tool by clicking on the Markup Tab and adding a markup to the site.
-*To access the data input by the Markup tab replace the CheckConfiguration in the URL with DownloadMarkup to extract markup information. 
+* Run CheckConfiguration and RefreshSite.
+* Test the tool by clicking on the Markup Tab and adding a markup to the site.
+* To access the data input by the Markup tab replace the CheckConfiguration in the URL with DownloadMarkup to extract markup information. 
 NOTE: Markup Tab information is stored in a few different GPV tables. For more information on these tables see the Data Tables section of the [[Database Schema]] page.
 
 
