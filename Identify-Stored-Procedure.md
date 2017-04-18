@@ -2,17 +2,17 @@ This stored procedure fills the identify popup window with detailed data about t
 
 Raster layers are supported (ArcGIS for Server only).
 
-###Input
+### Input
 The first parameter receives a text string containing the map ID of a feature found on the map or a comma-separated list of raster values.  The raster values will be in the same order as those provided by ArcMap's identify tool.
 
 If provided, the optional second parameter receives the role of the current user.
 
-###Output
+### Output
 One or more SQL result sets, each containing one or more rows and columns.  Each row is displayed on the interface as a group of column label/column value pairs in a list.  If the result set contains a column named _Header_, the value in that field will be displayed as header text for the group.
 
 Links and images can be [embedded](Embedding-Links-and-Images) in the values of the result sets.
 
-###Basic Example
+### Basic Example
 This procedure returns the address and city for the specified parcel ID.
 
 **SQL Server**
@@ -43,7 +43,7 @@ This procedure returns the address and city for the specified parcel ID.
         end GPVIdentify_ParcelBasic;
     end GPVPackage;
 
-###Raster Example (SQL Server)
+### Raster Example (SQL Server)
 In this example two raster values are returned from ArcGIS for Server, an ID and an elevation, separated by a comma. We'll ignore the ID and extract the text after the comma, convert it to a number, round to whole units, and embed in a text string.
 
     create procedure GPVIdentify_ElevationModel
