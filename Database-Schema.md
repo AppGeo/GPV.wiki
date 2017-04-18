@@ -49,7 +49,7 @@ Edit these configuration tables to modify the GPV viewer behavior.  These tables
 
 \* _Does not contain configurable data._
 
-###Schema Diagram
+### Schema Diagram
 All of the tables in the GPV are interrelated as shown in this diagram.
 
 <a href="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV50Schema.png" title="Click to open in a new tab" target="_blank"><img src="https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/GPV50Schema.png"></a>
