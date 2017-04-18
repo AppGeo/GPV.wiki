@@ -58,7 +58,7 @@ In most cases the GPV does not directly accesses database tables and views.  Ins
   </tr>
 </table>
 
-###Tips for Stored Procedures
+### Tips for Stored Procedures
 * Some stored procedures take in a text string containing a comma-delimited list of IDs which must be converted to an in-memory table for processing using a [list-to-table conversion function](List-to-Table-Conversion-Function).
 * You should [modularize your stored procedures](Modularizing-Stored-Procedures) to improve performance and to eliminate redundant code.
 * You can [embed links and images](Embedding-Links-and-Images) in your data tabs.
