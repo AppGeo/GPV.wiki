@@ -1,16 +1,16 @@
 This stored procedure provides valid values for a search input field based on partial text entered by the user.  It is configured in the **StoredProc** column of [[GPVSearchInputField]] when **FieldType** is set to _autocomplete_.
 
-###Input
+### Input
 The first parameter receives the partial text string entered by the user.  If provided, the optional second parameter receives the role of the current user.
 
-###Processing
+### Processing
 The stored procedure should search for valid values by using a LIKE condition on the input text.  The GPV will show all values returned so the stored procedure should limit the number of result rows if necessary. 
 
-###Output
+### Output
 A single SQL result set containing multiple rows and one column of valid values.  Column names are ignored. 
 
 
-###Basic Example
+### Basic Example
 This procedure returns valid property owner names for the search autocomplete function.
 
 **SQL Server**
