@@ -1,6 +1,6 @@
 This mode of GPV authentication allows for unrestricted public access.  It is the default authentication mode of the GPV as delivered in the installation package.
 
-###IIS Virtual Directory Settings
+### IIS Virtual Directory Settings
 Bring up the property page for the virtual directory containing your GPV instance and check the following settings:
 * In Directory Security > Authentication and Access Control > Edit...
  * check Enable Anonymous Access
@@ -8,13 +8,13 @@ Bring up the property page for the virtual directory containing your GPV instanc
 * In Directory Security > Secure Communications > Edit...
  * uncheck Require Secure Channel (SSL)
 
-###Web.config Settings
+### Web.config Settings
 * Make sure _FormsAuthenticationMode_ in &lt;appSettings&gt; is empty or commented out.
 * Uncomment all sections in &lt;system.web&gt; labeled _No Authentication_.  These include:
  * &lt;authentication mode="Forms"&gt; containing login credentials for the administrative user (see below)
  * &lt;authorization&gt; allowing all users to access the GPV
 
-###Administrative Login
+### Administrative Login
 A minimal security configuration is required to enable access to the administrative tools of the GPV.  This is done in the &lt;authentication&gt; element.  As delivered, an unsecured GPV is configured with an administrative user having the user name "admin" and password "admin".  You can change either of these and should at least change the password.
 
 By default the password is specified as clear text.  If you would like to protect the password, do the following:
