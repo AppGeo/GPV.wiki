@@ -2,16 +2,16 @@ Target parameters are an alternative to specifying _targetids_ in the URL.  Usin
 
 This procedure is configured in the **StoredProc** column of [GPVLayerFunction](GPVLayerFunction) when **Function** is set to "targetparams".
 
-###Input
+### Input
 Any number of input parameters can be provided.  However, the last parameter must accept the current user's role even if it will not be used in processing.  Thus the number of parameter values passed in the URL must be one less than the number provided by this stored procedure.  Parameter values in the URL must be in the same order as the stored procedure input parameters -- the parameter names are ignored.
 
-###Processing
+### Processing
 The procedure should construct an SQL SELECT statement around the input parameters.  The parameters can be used to direct program logic (using IF or CASE statements) or as criteria in the WHERE clause.
 
-###Output 
+### Output 
 A single SQL result set containing one column of target [map IDs](Map-and-Data-IDs).  If multiple columns are returned, target IDs are pulled from the first column.  Column names are ignored.
 
-###Basic Example
+### Basic Example
 This procedure returns parcel IDs from one of two columns based on a parent ID and type.
 
 **SQL Server**
@@ -52,6 +52,6 @@ This procedure returns parcel IDs from one of two columns based on a parent ID a
         end GPVTargetParams_Parcels;
     end GPVPackage;
 
-###More Examples
+### More Examples
 * [[Target Parameter Tricks]]
 * [[Amherst Parcel Target Parameters]]
