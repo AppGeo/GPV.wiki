@@ -2,13 +2,13 @@ This stored procedure returns an unfinished SQL SELECT statement for performing 
 
 This procedure is configured in the **StoredProc** column of [[GPVSearch]].
 
-###Input
+### Input
 This stored procedure does not normally take any parameters.  If provided, the optional single parameter receives the role of the current user.
 
-###Processing
+### Processing
 The stored procedure should return a single row and column containing the text of a SQL SELECT statement that will perform the search.  This SELECT statement should specify a WHERE clause but in place of any search conditions it should provide the substitution string "{0}".  When performing a search the GPV will substitute "{0}" with the ColumnNames in the [[GPVSearchInputField]] table and parameterized values provided by the user on the search form.
 
-###Output
+### Output
 A single SQL result set containing multiple rows and columns.  The column names and data values will appear in the grid exactly as the are provided in this result set, so alias column names and format the data as necessary.  
 
 The result set must also contain the following two columns:
@@ -18,7 +18,7 @@ The result set must also contain the following two columns:
 
 None of the columns above will be displayed on the grid.  See [[Map and Data IDs]] for more information.
 
-###Basic Example
+### Basic Example
 This procedure returns a SQL SELECT statement which searches for real properties.
 
 **SQL Server**
