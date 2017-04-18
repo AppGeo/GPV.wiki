@@ -1,15 +1,15 @@
 This stored procedure fills the data tab on the bottom Selection Panel with detailed data about the selected row in the selection data grid.  This procedure is configured in the **StoredProc** column of [GPVDataTab](GPVDataTab).
 
-###Input
+### Input
 The first parameter will receive the data ID of the entity for which to retrieve detailed data.  This is the value returned in the DataID column of the result set from a [query stored procedure](Query-Stored-Procedure).  If provided, the optional second parameter receives the role of the current user.
 
-###Output
+### Output
 One or more SQL result sets, each containing one or more rows and columns.  Each row is displayed on the interface as a group of column label/column value pairs in a list.  If the result set contains a column named ''Header'', the value in that field will be displayed as header text for the group. A column named _Subheader_ will produce a second header with a lighter background under the main Header.
 
 [Links and images can be embedded](Embedding-Links-and-Images) in the values of the result sets.
 
 
-###Basic Example
+### Basic Example
 This procedure returns the address and city for the specified parcel ID.
 
 **SQL Server**
@@ -40,7 +40,7 @@ create or replace package body GPVPackage as
     end GPVDataTab_ParcelBasic;
 end GPVPackage
 ```
-###User Examples
+### User Examples
 _From Mike Olkin, Amherst MA_
 
 Here are some simplified sample "opt-out" datatabs adapted from our Public GPV; these use Where statements to conditionally show info based upon whether a property owner has opted out.  When the field REM_INET_SUPPRESS = 1, the owner has opted out:
