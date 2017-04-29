@@ -1,6 +1,6 @@
 The GPVMapTabTileGroup table links tile groups to map tabs. A map tab can display multiple tile groups, and a tile group can appear in multiple map tabs, so this table manages the many-to-many relationship.
 
-###Columns
+### Columns
 * **MapTabID** - The ID of the map tab (not null). Links to [[GPVMapTab]].
 * **TileGroupID** - The ID of the tile group (not null). Links to [[GPVTileGroup]].
 * **CheckInLegend** - Specifies the initial state of the legend check box for this tile group, 1 to set it as checked, 0 to set it as unchecked.
