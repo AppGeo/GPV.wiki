@@ -1,6 +1,6 @@
 A GPV application is a set of maps, an optional set of layers enabled for feature selection, and an optional markup capability directed at a particular group of users.  The GPVApplication table lists all of the applications provided by this instance of the GPV.
 
-###Columns
+### Columns
 * **ApplicationID** - A unique identifier for this application (not null).  This can be the same as the display name.  Links to [GPVApplicationMapTab](GPVApplicationMapTab), [GPVApplicationMarkupCategory](GPVApplicationMarkupCategory), [GPVApplicationPrintTemplate](GPVApplicationPrintTemplate).
 * **DisplayName** - The name of this application that is displayed to the user (not null).
 * **AuthorizedRoles** - A comma separated list of roles that are authorized to start this application.  If null, defaults to "public" which allows for unrestricted access.
@@ -25,5 +25,5 @@ A GPV application is a set of maps, an optional set of layers enabled for featur
 * **Active** - Specifies whether this application should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
 
 
-###Deactivation
+### Deactivation
 Deactivating an application will automatically deactivate all [map tabs](GPVMapTab), [zone/level specifications](GPVZoneLevel), [markup categories](GPVMarkupCategory) and [print templates](GPVPrintTemplate) that are solely dependent upon it.
