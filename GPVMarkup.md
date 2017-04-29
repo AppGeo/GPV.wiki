@@ -1,6 +1,6 @@
 The GPVMarkup table stores the individual elements of markup created by users.
 
-###Columns
+### Columns
 * **MarkupID** - The unique identifier for this markup element (not null).  This value is automatically filled by the GPV from the value in the **NextMarkupID** column of [GPVMarkupSequence](GPVMarkupSequence) and should not be modified.
 * **GroupID** - The ID of the markup group of which this element is a member (not null).  Links to [GPVMarkupGroup](GPVMarkupGroup).
 * **Shape** - The shape of this markup element stored in OGC Well-Known Text format (not null).
