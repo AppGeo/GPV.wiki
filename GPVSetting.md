@@ -26,7 +26,7 @@ The default is the standard Web Mercator projection.  If your map services are i
 ArcGIS Server's definition of Web Mercator varies slightly from Leaflet's, the mapping control used by the GPV.  This can result in small but noticeable offsets between features on tiled basemaps compared to those from ArcGIS Server.  Use these optional settings to compensate for such shifting.  All shifts are specified in Web Mercator meters.  These settings are not intended for use in other map projections.
 
 * **DynamicMapImageShiftX**, **DynamicMapImageShiftY** - Shifts dynamic map images returned from ArcGIS Server relative to tiled basemaps.
-* **MarkupShiftX**, **MarkupShiftY** - Shifts markup relative to tiled basemaps.  Note that markup from previous versions that are converted by UpdateMarkup.ashx will have this shift applied.
+* **MarkupShiftX**, **MarkupShiftY** - Shifts markup relative to tiled basemaps.  Note that markup from previous versions converted by _UpdateMarkup.ashx_ will have this shift applied.  See [[Transition to Tiles in Version 5.0]] for details on markup conversion.
 * **SelectionShiftX**, **SelectionShiftY** - Shifts selection highlights relative to tiled basemaps.
 
 ### Selection Symbology
