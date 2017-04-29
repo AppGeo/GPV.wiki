@@ -1,5 +1,6 @@
 Each [search](GPVSearch) form in the GPV must have one or more input fields associated with it.  Each of these appear as a descriptive text label followed by a text box or dropdown list.  Any number of input fields can be specified for a search.  The GPV will provide a scroll if there are more than can fit in the panel.
 
+### Columns
 * **FieldID** - The unique identifier for this input field (not null).
 * **SearchID** - The ID of the GPV search this input field is connected to (not null).  Links to [[GPVSearch]].
 * **DisplayName** - The label to appear next to this input field (not null).
@@ -12,8 +13,8 @@ Each [search](GPVSearch) form in the GPV must have one or more input fields asso
   * _number_ - Provides a text box for entering a numeric value.
   * _numberrange_ - Provides two text boxes for searching a range of numeric values.
   * _text_ - Provides a box to search for text exactly matching the entered value.
-  * `New at 4.2` _textcontains_ - Provides a box to search for text containing the entered value.
-  * `New at 4.2` _textstarts_ - Provides a box to search for text starting with the entered value.
+  * _textcontains_ - Provides a box to search for text containing the entered value.
+  * _textstarts_ - Provides a box to search for text starting with the entered value.
 * **ConnectionID** - The database connection for the stored procedure when **FieldType** is _autocomplete_ or _list_. If null, defaults to the configuration database. Links to [[GPVConnection]].
 * **StoredProc** - The name of the [autocomplete](Search-Autocomplete-Stored-Procedure) or [list](Search-List-Stored-Procedure) stored procedure which handles the valid values for this input field.
 * **SequenceNo** - A number specifying the display order of this input field (not null). 
