@@ -1,6 +1,6 @@
 Each layer in the GPV can have one or more data tabs associated with it.  These data tabs show detailed information for the highlighted item in the selection data grid.  
 
-###Columns
+### Columns
 * **DataTabID** - The unique identifier for this data tab (not null).  This can be the same as the display name.  This does not currently appear as a foreign key in other tables -- it is here for consistency and to support future expansion.
 * **LayerID** - The ID of the GPV layer this data tab is connected to (not null).  Links to [GPVLayer](GPVLayer).
 * **DisplayName** - The name of this data tab on the interface (not null).
