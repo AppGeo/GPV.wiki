@@ -1,6 +1,6 @@
 The GPVUsageTracking table logs initial launches of those GPV applications that are enabled for tracking.
 
-###Columns
+### Columns
 * **ApplicationID** - The ID of the application (not null). Links to [GPVApplication](GPVApplication).
 * **UrlQuery** - The URL query string containing the parameters used to launch the GPV (not null).
 * **DateStarted** - The date and time the GPV was launched (not null).
