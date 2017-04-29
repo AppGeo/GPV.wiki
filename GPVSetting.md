@@ -19,7 +19,7 @@ The GPVSetting table contains instance-level settings for the GPV.  Prior to ver
 * **ShowScaleBar** - Valid values are "yes" and "no".  If set to "yes", a one-inch scale bar, labeled in feet, will display at the lower-left corner of the map.
 * `New at 5.0` **MapProjection** - A [Proj4](Proj4-Projection-Specification) string specifying the projection of map services accessed by this GPV instance.
 The default is the standard Web Mercator projection.  If your map services are in Web Mercator this setting should be set to null.
-* `New at 5.0` **MeasureProjection** - A [Proj4](Proj4-Projection-Specification) string specifying the projection to be used for coordinate display, calculating measurements, and the FullExtent setting (see above).  If set to null, this will default to MapProjection.
+* `New at 5.0` **MeasureProjection** - A [Proj4](Proj4-Projection-Specification) string specifying the projection to be used for coordinate display, calculating measurements, [proximity](GPVProximity) distances, and the FullExtent setting (see above).  If set to null, this will default to MapProjection.
 * **MeasureUnits** - The units that will be displayed by the measurement tools. Valid values are "feet", "meters" or "both".
 
 ### Selection Symbology
