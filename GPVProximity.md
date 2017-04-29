@@ -1,6 +1,6 @@
 The GPVProximity table defines the named search distances shown in the proximity pulldown list on the Selection tab. 
 
-###Columns
+### Columns
 * **ProximityID** - The unique identifier for this distance value (not null).   Links to [GPVLayerProximity](GPVLayerProximity).
 * **DisplayName** - The distance text to display in the Proximity pulldown (not null).  This will be embedded in the phrase "within [distance] of the selected" in the proximity pulldown list.
 * **SequenceNo** - A number specifying the display order of this distance value in the proximity pulldown list (not null).
