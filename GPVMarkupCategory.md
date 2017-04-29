@@ -1,6 +1,6 @@
 The GPVMarkupCategory table lists all of the possible markup categories in the GPV.
 
-###Columns
+### Columns
 * **CategoryID** - The ID of the category (not null).
 * **DisplayName** - The name of this category shown on the interface (not null).
 * **AuthorizedRoles** - A comma separated list of roles that are authorized to use this markup category.  If null, defaults to "public" which allows for unrestricted access.
