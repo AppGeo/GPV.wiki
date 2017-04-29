@@ -22,6 +22,13 @@ The default is the standard Web Mercator projection.  If your map services are i
 * `New at 5.0` **MeasureProjection** - A [Proj4](Proj4-Projection-Specification) string specifying the projection to be used for coordinate display, calculating measurements, [proximity](GPVProximity) distances, and the FullExtent setting (see above).  If set to null, this will default to MapProjection.
 * **MeasureUnits** - The units that will be displayed by the measurement tools. Valid values are "feet", "meters" or "both".
 
+### Shift Compensation
+ArcGIS Server's definition of Web Mercator varies slightly from Leaflet's, the mapping control used by the GPV.  This can result in small but noticeable offsets between features on tiled basemaps compared to those from ArcGIS Server.  Use these optional settings to compensate for such shifting.  All shifts are specified in Web Mercator meters.  These settings are not intended for use in other map projections.
+
+* **DynamicMapImageShiftX**, **DynamicMapImageShiftY** - Shifts dynamic map images returned from ArcGIS Server relative to tiled basemaps.
+* **MarkupShiftX**, **MarkupShiftY** - Shifts markup relative to tiled basemaps.  Note that markup from previous versions that are converted by UpdateMarkup.ashx will have this shift applied.
+* **SelectionShiftX**, **SelectionShiftY** - Shifts selection highlights relative to tiled basemaps.
+
 ### Selection Symbology
 Color values are specified as [HTML colors](http://en.wikipedia.org/wiki/Web_color).  Opacity is specified as a real number from zero to one where zero is completely transparent and one is completely opaque.
 
