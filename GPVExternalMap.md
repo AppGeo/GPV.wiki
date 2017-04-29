@@ -1,12 +1,12 @@
 The GPV can launch external web mapping applications zoomed and centered on the same location as the current GPV map.  This table defines the available external maps.
  
-###Columns
+### Columns
 * **DisplayName** - The name of this external map as shown on the GPV (not null).
 * **URL** - The URL for launching the external map website (not null).  See **URL Substitutions** below for details on formating the URL.
 * **SequenceNo** - A number specifying the display order of this external map on the pulldown list (not null).
 * **Active** - Specifies whether this external map link is available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
 
-###URL Substitutions
+### URL Substitutions
 The GPV will substitute particular character strings in the URL with data appropriate to the current map extent.  For example this configured URL for Google Maps:
 
  `http://maps.google.com?ll={lat},{lon}&z={lev}`
@@ -45,5 +45,5 @@ The following substitution strings are supported:
 
 See [[GPVSetting]] for details on the **MeasureProjection** setting.
 
-##Changes
+## Changes
 * `Changed at 5.0` Switched from map projection to measurement projection.
