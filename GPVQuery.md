@@ -1,6 +1,6 @@
 Each layer in the GPV can have one or more queries associated with it.  These queries display data about the selected features in the selection data grid.  Queries can also filter the selected features based on certain criteria.
 
-###Columns
+### Columns
 * **QueryID** - The unique identifier for this query (not null). This can be the same as the display name. This does not currently appear as a foreign key in other tables -- it is here for consistency and to support future expansion.
 * **LayerID** - The ID of the GPV layer this query is connected to (not null).  Links to [GPVLayer](GPVLayer).
 * **DisplayName** - The name of this query on the interface (not null).
