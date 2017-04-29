@@ -11,7 +11,7 @@ The GPVSetting table contains instance-level settings for the GPV.  Prior to ver
 ### Instance
 * **AdminEmail** - The email address of the GPV administrator.  The Help page directs users to this address if they have questions regarding the configuration of the GPV.
 * **AllowShowApps** - Valid values are "yes" and "no".  If set to "yes", the _showapps_ function will be available in the [GPV URL](URL-Syntax).  Defaults to "no".
-* **DefaultApplication** - The [application](GPVApplication) to start if none is specified in the [GPV URL](URL Syntax).
+* **DefaultApplication** - The [application](GPVApplication) to start if none is specified in the [GPV URL](URL-Syntax).
 
 ### Map
 * **FullExtent** - A comma separated list of four numbers (left, bottom, right, top) defining the full extent for the GPV in MeasureProjection coordinates (see below).  This extent sets the initial zoom level and is accessible via the _Full View_ button.
