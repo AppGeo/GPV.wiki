@@ -25,10 +25,10 @@ The following substitution strings are supported:
 * {y} - tile row number
 * {x} - tile column number
 * {s} - subdomain, ''a'', ''b'', or ''c'' on a rotating basis.  Improves performance if available.  Not all tiled image services support this.
-* {minx} - minimum X coordinate for accessing dynamic, non-tiled, map services
-* {miny} - minimum Y coordinate for accessing dynamic, non-tiled, map services
-* {maxx} - maximum X coordinate for accessing dynamic, non-tiled, map services
-* {maxy} - maximum y coordinate for accessing dynamic, non-tiled, map services
+* {minx} - minimum X coordinate for accessing dynamic, non-tiled map services
+* {miny} - minimum Y coordinate for accessing dynamic, non-tiled map services
+* {maxx} - maximum X coordinate for accessing dynamic, non-tiled map services
+* {maxy} - maximum y coordinate for accessing dynamic, non-tiled map services
 
 The first four substitutions are defined by the [TileLayer](http://leafletjs.com/reference.html#tilelayer) object in Leaflet.  Only the standard Web Mercator-based tiling scheme is supported.
 
