@@ -1,6 +1,6 @@
 The GPVMarkupGroup table stores the markup groups created by users.
 
-###Columns
+### Columns
 * **GroupID** - The unique identifier for this markup group (not null).  This value is automatically filled by the GPV from the value in the **NextGroupID** column of [GPVMarkupSequence](GPVMarkupSequence) and should not be modified.
 * **CategoryID** - The markup category of which this group is a member (not null).  Links to [GPVMarkupCategory](GPVMarkupCategory).
 * **DisplayName** - The name of this markup group as defined by the user (not null).
