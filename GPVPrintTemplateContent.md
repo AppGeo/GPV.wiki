@@ -1,19 +1,19 @@
 The GPVPrintTemplateContent table defines the graphical elements that can be placed on printable maps.  All coordinates are based on a lower-left page origin.  Please note that three different units of measure are used here: inches, points and pixels.  Be sure to specify values in the correct units for each column.
 
-###Columns
+### Columns
 * **TemplateID** - The ID of the printable map template (not null). Links to [GPVPrintTemplate](GPVPrintTemplate).
 * **SequenceNo** - A number specifying the drawing order of this printable map element (not null).  Elements can draw on top of one another.
 * **ContentType** - One of the following which defines the type of element to draw (not null):
- * _box_ - Draws a box with an outline or fill.  All other types that follow are simply variations of _box_. During printable map configuration, you can set all elements to this type for initial layout, then change them to their specific types later.
- * _date_ - Draws today's date as text.
- * _image_ - Draws the image specified in the **FileName** column.
- * _input_ - Draws the text that the user specifies in a text box on the Create Printable Map interface.  Use **DisplayName** below to label the text box.  Note that this replaces the _title_ type from previous versions.
- * _legend_ - Draws the legend for the current map.
- * _map_ - Draws the current map.
- * _overviewmap_ - Draws the current overview map from the Location tab.
- * _scale_ - Draws the current map scale as an engineering scale (e.g. 1" = 1000 ft).
- * _scalefeet_ - Draws the current map scale as the number of feet per inch (e.g. 1000 ft).
- * _text_ - Draws the text specified in the **Text** column or from the file specified in the **FileName** column.
+  * _box_ - Draws a box with an outline or fill.  All other types that follow are simply variations of _box_. During printable map configuration, you can set all elements to this type for initial layout, then change them to their specific types later.
+  * _date_ - Draws today's date as text.
+  * _image_ - Draws the image specified in the **FileName** column.
+  * _input_ - Draws the text that the user specifies in a text box on the Create Printable Map interface.  Use **DisplayName** below to label the text box.  Note that this replaces the _title_ type from previous versions.
+  * _legend_ - Draws the legend for the current map.
+  * _map_ - Draws the current map.
+  * _overviewmap_ - Draws the current overview map from the Location tab.
+  * _scale_ - Draws the current map scale as an engineering scale (e.g. 1" = 1000 ft).
+  * _scalefeet_ - Draws the current map scale as the number of feet per inch (e.g. 1000 ft).
+  * _text_ - Draws the text specified in the **Text** column or from the file specified in the **FileName** column.
 * **DisplayName** - The label to show next to the text box on the Create Printable Map interface when **ContentType** is _input_. 
 * **OriginX** - The X-coordinate of the origin of this element in inches (not null).
 * **OriginY** - The Y-coordinate of the origin of this element in inches (not null).
@@ -34,5 +34,5 @@ The GPVPrintTemplateContent table defines the graphical elements that can be pla
  * _text_ - When **Text** is null, a text file found in the _Text/Print_ directory of the GPV website.
 * **Active** - Specifies whether this element should be available for use, 1 for yes and 0 for no.  If null, defaults to 0 (no).
 
-###Sample Code
+### Sample Code
 * [Amherst, MA PrintTemplate and PrintTemplateContent tables in xls format](https://raw.githubusercontent.com/AppGeo/GPV/master/WikiImages/AmherstGpvPrintConfig2009.zip) (August, 2009, GPV 3.1)
