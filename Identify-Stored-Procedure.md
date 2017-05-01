@@ -1,4 +1,4 @@
-This stored procedure fills the identify panel with detailed data about the features at a location clicked on the map.  This procedure is configured in the **StoredProc** column of [[GPVLayerFunction]] when **Function** is set to "identify".  Note that this procedure is very similar to a [data tab stored procedure](Data-Tab-Stored-Procedure) except that it takes in a map ID instead of data ID.  For layers in which map IDs and data IDs are the same, identify stored procedures and data tab stored procedures can be used interchangeably.
+This stored procedure fills the right side data details panel with information about the features at a location clicked on the map.  This procedure is configured in the **StoredProc** column of [[GPVLayerFunction]] when **Function** is set to "identify".  Note that this procedure is very similar to a [data tab stored procedure](Data-Tab-Stored-Procedure) except that it takes in a map ID instead of data ID.  For layers in which map IDs and data IDs are the same, identify stored procedures and data tab stored procedures can be used interchangeably.
 
 Raster layers are supported (ArcGIS for Server only).
 
