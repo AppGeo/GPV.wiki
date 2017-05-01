@@ -1,4 +1,4 @@
-Each layer in the GPV can have one or more data tabs associated with it.  These data tabs show detailed information for the highlighted item in the selection data grid.  
+Each layer in the GPV can have one or more data tabs associated with it.  These data tabs show detailed information in the right side data details panel for the highlighted item in the selection data grid.  
 
 ### Columns
 * **DataTabID** - The unique identifier for this data tab (not null).  This can be the same as the display name.  This does not currently appear as a foreign key in other tables -- it is here for consistency and to support future expansion.
