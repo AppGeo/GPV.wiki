@@ -1,7 +1,7 @@
 ### Configuration Tables
 Edit these configuration tables to modify the GPV viewer behavior.  These tables can be edited directly using a database utility such as SQL Server Management Studio or you can use the [[GPV Configurator]], a Microsoft Access forms-based application.  
 
-History of database changes since version 3.1 can be found here:
+See [[Database-Schema-History]] for a list of database changes since version 3.1.
 
 **Core**
 * `New at 5.0` [[GPVSetting]] - individual settings for this instance of the GPV (formerly in the [Web.config](Web.config-Settings)).
