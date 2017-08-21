@@ -4,7 +4,7 @@ A GPV application is a set of maps, an optional set of layers enabled for featur
 * **ApplicationID** - A unique identifier for this application (not null).  This can be the same as the display name.  Links to [GPVApplicationMapTab](GPVApplicationMapTab), [GPVApplicationMarkupCategory](GPVApplicationMarkupCategory), [GPVApplicationPrintTemplate](GPVApplicationPrintTemplate).
 * **DisplayName** - The name of this application that is displayed to the user (not null).
 * **AuthorizedRoles** - A comma separated list of roles that are authorized to start this application.  If null, defaults to "public" which allows for unrestricted access.
-* **FunctionTabs** - The function tabs to display to the right of the map, either "none", "all", or any combination of "search", "selection", "legend", "location", "markup" and "share" separated by commas.  If null, no function tabs will be displayed (map-only mode).
+* **FunctionTabs** - The function tabs to display to the left of the map, either "none", "all", or any combination of "search", "selection", "legend", "location", "markup" and "share" separated by commas.  If null, no function tabs will be displayed (map-only mode).
 * `New at 5.0` **DefaultFunctionTab** - The initial function tabs to display.  Must be one of the function tabs defined above.  If null, the function selection panel is displayed.
 * **DefaultMapTab** - The ID of the map tab to activate when this application starts.  If null and not specified in the URL, the first map tab is activated.
 * `New at 5.0` **DefaultSearch** - The ID of the search to activate.  If null and not specified in the URL, the first search is activated.
