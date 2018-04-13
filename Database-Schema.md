@@ -27,7 +27,7 @@ See [[Database Schema History]] for a list of database changes since version 3.1
 **Markup**
 * [[GPVApplicationMarkupCategory]] - links markup categories to applications.
 * [[GPVMarkupCategory]] - lists all of the categories of map markup.
-* [[GPVMarkupGroup]] - stores markup groups created by users. *
+* `Changed at 5.1` [[GPVMarkupGroup]] - stores markup groups created by users. *
 * [[GPVMarkup]] - stores map markups created by users. *
 * [[GPVMarkupSequence]] - stores the next ID for individual markups and groups. *
 
