@@ -4,6 +4,7 @@ The GPVMarkupGroup table stores the markup groups created by users.
 * **GroupID** - The unique identifier for this markup group (not null).  This value is automatically filled by the GPV from the value in the **NextGroupID** column of [GPVMarkupSequence](GPVMarkupSequence) and should not be modified.
 * **CategoryID** - The markup category of which this group is a member (not null).  Links to [GPVMarkupCategory](GPVMarkupCategory).
 * **DisplayName** - The name of this markup group as defined by the user (not null).
+* `New at 5.1` **Details** - Detailed information for this markup group as entered by the user.
 * **CreatedBy** - The name of the user that created this group (not null).  In an unsecured markup category, this is whatever name the use provides.  In a secured markup category, this is the authenticated user name.
 * **CreatedByUser** - The display name of the authenticated user that created this group (see _DisplayName_ in [GPVUser](GPVUser)).
 * **Locked** - Specifies whether this markup group has been locked for edits by the user, 1 for yes and 0 or for no (not null).
