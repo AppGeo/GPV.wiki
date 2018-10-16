@@ -31,7 +31,7 @@ These utilities are meant for web developers and should not be revealed to users
 * **datatab** – The ID of the data tab to activate.  If not specified, this defaults to the first data tab.
 * **markupcategory** - The ID of the markup category to activate on the markup tab.  If not specified, defaults to the first available markup category.
 * **markupgroup** - The ID of the markup group zoom to and display on the map.  The _markupcategory_ above must be provided and this markup group must belong to that markup category.
-* **tool** - The map tool to activate, one of: "pan", "identify", "select", "drawpoint", "drawline", "drawpolygon", "drawcircle", "drawtext", "drawcoordinates", "drawlength", "drawarea", "deletemarkup", "colorpicker" or "paintbucket".  If not specified or if the specified tool is disabled, this defaults to "pan".
+* **tool** - The map tool to activate, one of: "identify", "select", "drawpoint", "drawline", "drawpolygon", "drawcircle", "drawtext", "drawcoordinates", "drawlength", "drawarea", "deletemarkup", "colorpicker" or "paintbucket".  For backward compatibility "pan" is still supported but it's now a synonym for "identify". If not specified or if the specified tool is disabled, this defaults to "identify".
 
 ### Zones and Levels
 * **zone** - The ID of the zone which specifies the initial extent of the map.  If specified, _extent_, _centerx_, _centery_, _centerlat_, _centerlon_ must not be specified.
