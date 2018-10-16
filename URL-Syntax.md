@@ -6,7 +6,7 @@ These utilities are meant for web developers and should not be revealed to users
 
 ### Map
 * **application** – Required, the ID of the GPV application to run. (Available for use with **MobileViewer**.aspx)
-* **maptab** – The ID of the map tab to activate.  If not specified, this will be set to the DefaultMapTab specified for the application.  If the DefaultMapTab is null, the first map tab will be activated. (Available for use with **MobileViewer**.aspx)
+* **maptab** – The ID of the map tab to activate.  If not specified, this will be set to the DefaultMapTab specified for the application.  If the DefaultMapTab is null, the first map tab will be activated.
 * **layerson** - A comma-separated list of IDs of layers to turn on in an interactive legend, overriding the default layer visibility settings in the [[GPVMapTabLayer]] table.
 * **layersoff** - A comma-separated list of IDs of layers to turn off in an interactive legend, overriding the default layer visibility settings in the [[GPVMapTabLayer]] table.
 * `New at 5.0` **tileson** - A comma-separated list of IDs of tile groups to turn on in an interactive legend, overriding the default tile group visibility settings in the [[GPVMapTabTileGroup]] table.
