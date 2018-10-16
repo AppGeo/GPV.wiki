@@ -5,7 +5,7 @@ These utilities are meant for web developers and should not be revealed to users
 * **keepurl** – Given any value (1 or "true" would be sufficient), will retain the URL that started the GPV in the address bar.
 
 ### Map
-* **application** – Required, the ID of the GPV application to run. (Available for use with **MobileViewer**.aspx)
+* **application** – Required, the ID of the GPV application to run.
 * **maptab** – The ID of the map tab to activate.  If not specified, this will be set to the DefaultMapTab specified for the application.  If the DefaultMapTab is null, the first map tab will be activated.
 * **layerson** - A comma-separated list of IDs of layers to turn on in an interactive legend, overriding the default layer visibility settings in the [[GPVMapTabLayer]] table.
 * **layersoff** - A comma-separated list of IDs of layers to turn off in an interactive legend, overriding the default layer visibility settings in the [[GPVMapTabLayer]] table.
@@ -38,7 +38,7 @@ These utilities are meant for web developers and should not be revealed to users
 * **level** - The ID of the initial level to display.  If not specified, this will be set to the DefaultLevel specified for the application.  If the DefaultLevel is null, the first level will be displayed if available.
 
 ### Zooming
-* **extent** - The initial extent for the map specified as four comma-separated numbers: minimum X, minimum Y, maximum X, maximum Y in the measurement projection's units.  If specified, _zone_, _zoomlevel_, _scaleby_ and _mapscale_ must not be specified. (Available for use with **MobileViewer**.aspx)
+* **extent** - The initial extent for the map specified as four comma-separated numbers: minimum X, minimum Y, maximum X, maximum Y in the measurement projection's units.  If specified, _zone_, _zoomlevel_, _scaleby_ and _mapscale_ must not be specified.
 * **zoomlevel** – The initial zoom level for the map, where 1 is equivalent to the full extent and each whole number greater is a 2x zoom in.  If specified, _extent_, _scaleby_ and _mapscale_ must not be specified.  Can be any real number greater than zero.
 * **centerx, centery** – The center coordinates of the initial map extent when using zoomlevel specified in the measurement projection's units.  If specified, _zone_, _centerlat_, _centerlon_ and _scaleby_ must not be specified.
 * **centerlat, centerlon** – The center coordinates of the initial map extent when using zoomlevel specified as a latitutde and longitude in decimal degrees.  If specified, _zone_, _centerx_, _centery_ and _scaleby_ must not be specified.
